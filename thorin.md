@@ -1,4 +1,4 @@
-# THORIN: THe Higher-ORder INtermediate Representation
+# Thorin: *T*he *H*igher-*Or*der *In*termediate Representation
 
 ## Definitions
 
