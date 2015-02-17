@@ -1,4 +1,4 @@
-# Thorin: _T_he _H_igher-_Or_der _In_termediate Representation
+# Thorin: **T**he **H**igher-**Or**der **In**termediate Representation
 
 ## Definitions
 
