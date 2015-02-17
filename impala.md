@@ -2,30 +2,7 @@
 
 Impala is an imperative language with functional flavoured constructs. This document is a user guide for the Impala language: it features a step by step introduction to Impala, with a lot of examples.
 
-# 1. Installation
-
-Currently, there is no installer for Impala, so you need to build it from source. To install the Impala compiler, you need [LLVM 3.4](http://llvm.org/releases/download.html#3.4.2), [Thorin](https://github.com/AnyDSL/thorin), [Impala](https://github.com/AnyDSL/impala), and [CMake](http://www.cmake.org/download/).
-
-To install Impala under GNU/Linux, you have to follow the following steps:
-
-  * Build and install LLVM-3.4, with the following CMake flags correctly set up:
-
-        BUILD_SHARED_LIBS    = ON
-        LLVM_ENABLE_RTTI     = ON
-        LLVM_INSTALL_PREFIX  = <Desired local LLVM installation directory>
-
-  * Add the generated LLVM binaries and libraries to your PATH. To do so, add the following lines to your .bashrc file:
-
-        export PATH = <LLVM installation directory>/bin: $PATH
-        export LD_LIBRARY_PATH = <LLVM installation directory>/lib: $PATH
-
-  * Build Thorin, using CMake.
-
-  * Build Impala using CMake and with the option THORIN_DIR set to the directory in which Thorin resides. You may want to add Impala to your PATH at this point:
-
-        export PATH = <impala source directory>/build/bin: $PATH
-
-# 2. Basics
+# Basics
 
 Impala is a language that is designed to write DSLs. As such, it comes with no standard library. You can, however, interface Impala code with C/C++ code easily. The first thing you might want to write is a "Hello, world" program:
 
@@ -71,9 +48,9 @@ The impala compiler will generate two files:
 
 You can use either of these files to link the impala code with the C program using clang.
 
-# 3. Language Syntax
+# Language Syntax
 
-## 3.1. Variables
+## Variables
 
 Variables are declated with **let**, and are immutable by default. Mutables variables are declared with **let mut**. Impala has a type inference system, but the variable can be explicitly typed to resolve ambiguities.
 
@@ -115,7 +92,7 @@ Constant literals use a suffix to distinguish their types: 3u is of type uint, w
         let b = [[1, 2, 3], [1, 2, 3], [1, 2, 3]]; // has type [[int * 3] * 3]
     }
 
-## 3.2. Functions
+## Functions
     
 Function declarations are introduced with the keyword **fn**. Declarations do not need to be global, you can declare a function inside another function.
 
@@ -179,7 +156,7 @@ Since Impala has functional features, it is possible to pass functions around, a
 >
 > That is _safe_division_ is a function that never returns and takes a function called _return_ with one integer parameter as last argument.
 
-## 3.3. Structures
+## Structures
 
 Records are present in Impala, and take the form of _structures_:
 
@@ -214,7 +191,7 @@ The dot **.** operator is used to access to one member of a structure:
         }
     }
 
-## 3.4. Pointers
+## Pointers
 
 Impala also features pointers that can be used to interface Impala code with C/C++ or to dynamically allocate memory. In this context, the **&** operator is used in two different places: in a type declaration, where it defines a pointer type, and in an address-taking expression, where it takes the address of some variable. The __*__ operator plays the same role as in C: it dereferences the pointer.
 
@@ -237,7 +214,7 @@ Memory allocation is controlled by the **~** operator, which allocates one eleme
         y.x = 1.0f;
     }
 
-## 3.5. Control Structures
+## Control Structures
 
 Various imperative control flow structures are available in Impala: **for**, **while**, **if**/**else**. Here are some examples of how to use them:
 
@@ -284,7 +261,7 @@ Impala provides syntactic sugar for the **for** protocol. This allows to define 
         s
     }
 
-## 3.6. Casts
+## Casts
 
 Impala supports type conversions using the cast expression:
 
