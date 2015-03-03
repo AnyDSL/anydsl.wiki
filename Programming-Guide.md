@@ -7,32 +7,32 @@ This guide describes the most important classes and programming concepts in Thor
 Before getting into detail, let us discuss how to manually construct a Thorin representation of the following program:
 
 ```rust
-fn main(i : int) -> int {
-    a : int;
-    if (i == 0)
+fn main(i: int) -> int {
+    let a: int;
+    if i == 0 {
         a = 23;
-    else
+    } else {
         a = 42;
-
-    return a;
+    }
+    a
 }
 ```
 
 As outlined in the [Thorin documentation](thorin) this program is represented in Thorin as follows:
 
 ```
-main(i : u32, return : fn(u32)) : fn(u32, fn(u32))
+main(i: u32, return: fn(u32))
     u1 cond = cmp_eq i, u32 0
     fn() to = select cond, if_then, if_else
     to()
 
-if_then = lambda() : fn()
+if_then()
     next(23)
 
-if_else = lambda() : fn()
+if_else()
     next(42)
 
-next(a : u32) : fn(u32)
+next(a: u32)
     return(a)
 ```
 
@@ -63,13 +63,13 @@ Here, we computed SSA form manually. However, if we look at the original example
 World world; // serves as container for our program
 
 // create the four functions:
-Lambda* main = world.lambda(world.pi({world.type_u32(), world.pi1(world.type_u32())}));
-Lambda* if_then = world.basicblock(); // same as world.lambda() but this time if_then is "unsealed"
-Lambda* if_else = world.basicblock(); // same as world.lambda() but this time if_else is "unsealed"
-Lambda* next = world.lambda(world.pi({world.type_u32()}));
+auto main = world.lambda(world.fn_type({world.type_u32(), world.fn_type({world.type_u32()})}));
+auto if_then = world.basicblock(); // same as world.lambda() but this time if_then is "unsealed"
+auto if_else = world.basicblock(); // same as world.lambda() but this time if_else is "unsealed"
+auot next = world.lambda(world.fn_type({world.type_u32()}));
 
 // create comparison:
-const Def* cmp = world.relop_cmp_eq(main->param(0), world.literal_u32(0));
+auto cmp = world.relop_cmp_eq(main->param(0), world.literal_u32(0));
 
 // seal "basic blocks" as soon as possible, i.e., you promise to not add additional predecessors later on
 main->branch(cmp, if_then, if_else);
@@ -141,12 +141,13 @@ This is the preferred class when passing a list of things to functions. AnyDSL m
 Note that `ArrayRef` has an constructor for [std::initializer_list](http://en.cppreference.com/w/cpp/utility/initializer_list). Thus, all functions/methods expecting `ArrayRef`s can also use C++11's brace syntax:
 
 ```cpp
-auto pi = world.pi({world.type_u32(), world.type_u32(), world.type_u64()}); // pi(u32, u32, u64)
+auto fn_type = world.fn_type({world.type_u32(), world.type_u32(), world.type_u64()}); // fn(u32, u32, u64)
 ```
 
 ### Ranged-based `for`
 
-In previous versions, AnyDSL provided a fancy `for_all` macro. As development has now switched to C++11, we strongly encourage to make extensively use of ranged-based `for` and `auto`. Note that the aforementioned `Array` and `ArrayRef` classes work just fine with range-based `for`.
+We highly encourage to use C++11's [range-based `for` loop](http://en.wikipedia.org/wiki/C%2B%2B11#Range-based_for_loop) whenever possible.
+Note that the aforementioned `Array` and `ArrayRef` classes work just fine with range-based `for`.
 
 ## Definitions
 
@@ -156,39 +157,42 @@ As outlined in the [Thorin guide](thorin) there exists three possibilities to de
 2. lambdas and
 3. their parameters.
 
-Each definition inherits from the `Def` class. A `Primop` class inheriting from `Def` is the base class for all primops. The `Lambda` class (also inheriting from `Def`) represents a function. Once created, a `Lambda` instance automatically creates its parameters (represented by the `Parameter` class which is the third and last class inheriting from `Def`):
+Each definition inherits from the `Def` class. A `Primop` class inheriting from `Def` is the base class for all primops. The `Lambda` class (also inheriting from `Def`) represents a function. Once created, a `Lambda` instance automatically creates its parameters (represented by the `Param` class which is the third and last class inheriting from `Def`):
 
 ```cpp
 World w;
-Lambda* lambda = w.lambda(w.pi2(w.type_u32), w.type_f32()); // create a lambda of type pi(u32, f32)
-const Param* uparam = lambda->param(0);
-const Param* fparam = lambda->param(1);
+auto lambda = w.lambda(w.fn_type({w.type_u32(), w.type_f32()); // create a lambda of type fn(u32, f32)
+auto uparam = lambda->param(0);
+auto fparam = lambda->param(1);
 ```
 
 We can later on add additional parameters if required. Pay attention that any potential users of this lambda are likely to become broken. Thus, only do this when constructing a function but never afterwards:
 
 ```cpp
-lambda->append_param(w.type_u1)); // lambda is now of type pi(u32, f32, u1)
-const Param* bparam = lambda->param(2);
+lambda->append_param(w.type_u1)); // lambda is now of type fn(u32, f32, u1)
+auto bparam = lambda->param(2);
 ```
 
 Note that lambdas are always mutable. You can always modify their contents. In particular, you would like to fill a lambda by specifying a body. You do this by letting this function jump to a target:
 
 ```cpp
-lambda->jump2(some_function, uparam, fparam)); // creates a jump: some_function(uparam, fparam)
+lambda->jump(some_function, {uparam, fparam})); // creates a jump: some_function(uparam, fparam)
 ```
 
-An assertion is raised if a type error occurs, i.e., `some_function`'s type must be `pi(u32, f32)`.
+An assertion is raised if a type error occurs, i.e., `some_function`'s type must be `fn(u32, f32)`.
 You can always update the body to your liking:
 
 ```cpp
-lambda->jump3(some_other_function, a, b, c);
+lambda->jump(some_other_function, {a, b, c});
 ```
 
-Do not worry about leaking memory. This is all handled by AnyDSL. Any definitions which become dead and/or unreachable will be deleted after invoking `cleanup`:
+Do not worry about leaking memory. 
+This is all handled by Thorin. 
+Any definitions which become dead and/or unreachable will be deleted after invoking `cleanup_world`:
 
 ```cpp
-w.cleanup(); // get rid of dead and unreachable code; also unused types will be destroyed.
+// get rid of dead and unreachable code; also unused types will be destroyed.
+cleanup_world(w);
 ```
 
 ## The World
