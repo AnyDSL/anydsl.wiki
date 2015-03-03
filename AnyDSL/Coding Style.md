@@ -1,3 +1,5 @@
+# Coding Style
+
 ## General Hints
 
 * Avoid ['copy & paste](http://en.wikipedia.org/wiki/Copy_and_paste_programming) *at all cost*. Do whatever is necessary to avoid it! The maintainer will ban 'copy & paste' code and will not integrate any patches containing 'copy & paste' code.
@@ -33,7 +35,7 @@ As a _rough_ rule of thumb create one .cpp/.h pair for each class. However, ther
 ## General Formatting
 
 * We do not impose a stupid horizontal line width limit; feel free to break your line wherever you feel it is applicable. If in doubt, don't break the line. 100 or 120 chars per line are still considered fine.
-* Use tabs instead of spaces
+* Use spaces instead of tabs
 * Indentation width is 4 spaces
 * You may want to set these options in your `~/.vimrc` if you are a Vim user:
 
@@ -162,17 +164,18 @@ int Foo::do_somthing_simple() { return ++i_; }
 
 ### General
 
-* Use Java-style braces except for constructors (due to the weird init-list syntax)
-* Make use of const correctness
+* Use Java-style braces except for constructors (due to the weird init-list syntax).
+* Make use of [const correctness](http://en.wikipedia.org/wiki/Const-correctness).
 * One-liners should be one-liners (see `is_zero`/`do_something`). This is also true for cpp files (see `do_somthing_simple`).
-* Use spaces after `//`-style comments
+* Use spaces after `//`-style comments.
+* Use C++11's [range-based for](http://en.cppreference.com/w/cpp/language/range-for).
+* Use C++11's `auto` if the type can be easily inferred as human or the exact underlying type is not that important (useful when dealing with containters and iterators).
 
 ### Statements
 
 * Use spaces to separate while/if/for/switch from the head
-* Use spaces after the semicolon in a for head
-* Use the `for_all` macro if applicable
-* Elide superfluous braces in the most inner control flow statement, keep them otherwise.
+* Use spaces after the semicolon in a `for` head
+* Elide superfluous braces in the innermost control flow statement; keep them otherwise.
 * Note how, switch/case is indented.
 * Often, you want to emphasize the similarities and differences in the case branches. You can also do this:
 
@@ -198,10 +201,10 @@ switch (i_) {
 
 ### Classes
 
-* UseCamelCase for class names
-* Use_underscore_style for method names
-* Name methods returning a `bool` with a starting `is_`
-* Use_a_underscore_prefix_ for private member variables
+* UseCamelCaseForClassNames
+* use\_snake\_case\_for\_method\_names
+* Name methods returning a `bool` with a starting `is_` or `has_` as appropriate
+* use\_a\_underscore\_suffix\_for\_private\_member\_variables\_
 * Use one line per item in an init list starting with the colon or comma character
 * Start in a class with the constructor
 * Then the destructor
