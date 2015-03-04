@@ -289,7 +289,7 @@ gt a, b
 ```
 Yields `1` if `a` is greater than `b`.
 
-#### cmp_uge
+#### ge
 ```
 ge a, b
 ```
