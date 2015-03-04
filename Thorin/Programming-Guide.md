@@ -57,7 +57,9 @@ if_else->jump(next, {world.literal_u32(23)});
 next->jump(main->param(1), {next->param(0)});
 ```
 
-Here, we computed SSA form manually. However, if we look at the original example it is not directly visible where to add parameters to local functions and so forth. For this reason, AnyDSL offers a built-in SSA construction algorithm. Simply create a unique number which serves as handle for each variable.
+Here, we computed SSA form manually. 
+However, if we look at the original example it is not directly visible where to add parameters to local functions and so forth. 
+For this reason, AnyDSL offers a built-in SSA construction algorithm. Simply create a unique number which serves as handle for each variable.
 
 ```cpp
 World world; // serves as container for our program
