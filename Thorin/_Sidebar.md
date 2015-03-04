@@ -2,8 +2,6 @@
 Table of Contents
 =================
 
-  * [Table of Contents](#table-of-contents)
-  * [Thorin: THe Higher-ORder INtermediate Representation](#thorin-the-higher-order-intermediate-representation)
     * [Definitions](#definitions)
     * [Type System](#type-system)
       * [Primitive Types](#primitive-types)
