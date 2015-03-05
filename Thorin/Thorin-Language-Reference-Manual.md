@@ -18,10 +18,6 @@ Primops induce an acyclic, functional data-flow graph which allows for simple co
 Primops are not explicitly scheduled in functions. 
 Instead, they are \"floating\", i.e., their data dependencies determine certain constraints where a primop may be scheduled.
 
-<!--### Constant Definitions-->
-
-<!--Functions are *constant*. Parameters are not *constant*. A primop `op` is called *constant* if and only if\ \* `op` is a nullary primop or\ \* `op` only uses constant arguments.-->
-
 ## Type System
 
 ### Primitive Types
