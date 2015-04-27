@@ -196,7 +196,7 @@ switch (i_) {
 
 ### Types
 
-* Use `void* p` ant _not_ `void *p'. Same for references.
+* Use `void* p` ant _not_ `void *p`. Same for references.
 * Use `size_t` when accessing arrays or std::vector
 * Name iterators `i` if possible; do not name them `it` or `iter` or whatever unless there exists already another variable called `i`.
 
