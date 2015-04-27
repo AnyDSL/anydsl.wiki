@@ -69,9 +69,9 @@ Example (from `impala/parser.cpp`):
 #include <algorithm>
 #include <sstream>
 
-#include "anydsl2/util/array.h"
-#include "anydsl2/util/assert.h"
-#include "anydsl2/util/push.h"
+#include "thorin/util/array.h"
+#include "thorin/util/assert.h"
+#include "thorin/util/push.h"
 
 #include "impala/ast.h"
 #include "impala/lexer.h"
@@ -81,7 +81,7 @@ Example (from `impala/parser.cpp`):
 
 ### Misc
 
-* Add Guards for Header Files. Use the pattern `IMPALA_FOO_H` or `ANYDSL2_FOO_H` for a file `impala/foo.h` or `anydsl2/foo.h`
+* Add Guards for Header Files. Use the pattern `IMPALA_FOO_H` or `THORIN_FOO_H` for a file `impala/foo.h` or `thorin/foo.h`
 * Do *not* comment your `#else`, `#endif` with the matching `#ifdef`/`#ifndef` tag.
 With a proper editor this comment is useless and superfluous. On the contrary, I've seen too much code where those comments were simply wrong.
 Example:
@@ -102,10 +102,10 @@ Example:
 This is best shown by example:
 
 ```cpp
-#ifndef ANYDSL2_FOO_H
-#define ANYDSL2_FOO_H
+#ifndef THORIN_FOO_H
+#define THORIN_FOO_H
 
-namespace anydsl2 {
+namespace thorin {
 
 class Foo {
 public:
@@ -132,9 +132,9 @@ private:
 In the cpp file:
 
 ```cpp
-#include "anydsl2/foo.h"
+#include "thorin/foo.h"
 
-namespace anydsl2 {
+namespace thorin {
 
 int Foo::do_somthing_more_involved() {
     while (i_ < 0) {
