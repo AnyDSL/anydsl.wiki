@@ -1,3 +1,15 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Build Instructions](#build-instructions)
+  - [Quick Build](#quick-build)
+  - [Verify your Installation](#verify-your-installation)
+  - [Try out *hello world*](#try-out-hello-world)
+  - [Troubleshooting](#troubleshooting)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 # Build Instructions
 
 ## Quick Build

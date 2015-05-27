@@ -1,3 +1,22 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Coding Style](#coding-style)
+  - [General Hints](#general-hints)
+  - [General Formatting](#general-formatting)
+  - [Preprocessor](#preprocessor)
+    - [Includes](#includes)
+    - [Misc](#misc)
+  - [Source Code Formatting](#source-code-formatting)
+    - [General](#general)
+    - [Statements](#statements)
+    - [Expressions](#expressions)
+    - [Types](#types)
+    - [Classes](#classes)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 # Coding Style
 
 ## General Hints

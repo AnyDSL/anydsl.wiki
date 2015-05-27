@@ -1,3 +1,22 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Programming Guide](#programming-guide)
+  - [A First Tutorial](#a-first-tutorial)
+  - [Basics](#basics)
+    - [Casts](#casts)
+    - [Array and ArrayRef](#array-and-arrayref)
+    - [Ranged-based `for`](#ranged-based-for)
+  - [Definitions](#definitions)
+  - [The World](#the-world)
+  - [The C++ `const` qualifier and mutating objects](#the-c-const-qualifier-and-mutating-objects)
+    - [Mutating Lambdas](#mutating-lambdas)
+    - [Mutating Primops and Parameters](#mutating-primops-and-parameters)
+  - [Primops and Local Optimizations](#primops-and-local-optimizations)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 # Programming Guide
 
 This guide describes the most important classes and programming concepts in Thorin. Please make sure to also read about the intermediate representation [Thorin](thorin) itself. This guide assumes that you are already familiar with Thorin.

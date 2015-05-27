@@ -1,3 +1,19 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Impala User Guide](#impala-user-guide)
+- [Basics](#basics)
+- [Language Syntax](#language-syntax)
+  - [Variables](#variables)
+  - [Functions](#functions)
+  - [Structures](#structures)
+  - [Pointers](#pointers)
+  - [Control Structures](#control-structures)
+  - [Casts](#casts)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 # Impala User Guide
 
 Impala is an imperative language with functional flavoured constructs. This document is a user guide for the Impala language: it features a step by step introduction to Impala, with a lot of examples.
