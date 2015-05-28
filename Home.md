@@ -1,16 +1,2 @@
-**General**
-
-* [[Home]]
-* [[Build Instructions]]
-* [[Coding Style]]
-
-**Impala**
-
-* [[Tutorial]]
-* [Doxygen](todo)
-
-**Thorin**
-
-* [[Programming Guide]]
-* [[Language Reference Manual]]
-* [Doxygen](todo)
+Welcome to the AnyDSL Wiki pages.
+The table of contents is on the sidebar on the right.
