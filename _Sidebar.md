@@ -4,13 +4,13 @@
 * [[Build Instructions]]
 * [[Coding Style]]
 
+**Impala**
+
+* [[Tutorial]]
+* [Doxygen](todo)
+
 **Thorin**
 
 * [[Programming Guide]]
 * [[Language Reference Manual]]
-* [Doxygen](todo)
-
-**Impala**
-
-* [[Tutorial]]
 * [Doxygen](todo)
