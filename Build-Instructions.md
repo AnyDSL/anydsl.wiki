@@ -1,18 +1,15 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**
+**Contents**
 
-- [Build Instructions](#build-instructions)
-  - [Quick Build](#quick-build)
-  - [Verify your Installation](#verify-your-installation)
-  - [Try out *hello world*](#try-out-hello-world)
-  - [Troubleshooting](#troubleshooting)
+- [Quick Build](#quick-build)
+- [Verify your Installation](#verify-your-installation)
+- [Try out *hello world*](#try-out-hello-world)
+- [Troubleshooting](#troubleshooting)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
-# Build Instructions
-
-## Quick Build
+# Quick Build
 ```bash
 git clone git@github.com:AnyDSL/anydsl.git
 cd anydsl
@@ -21,7 +18,7 @@ cp config.sh.template config.sh
 ```
 You may also want to fine-tune ```config.sh``` before running ```setup.sh```.
 
-## Verify your Installation
+# Verify your Installation
 
 As pointed out by the build script, ensure that ```impala``` and your build of ```clang``` is in your path:
 ```bash
@@ -29,7 +26,7 @@ which impala
 which clang
 ```
 
-## Try out *hello world*
+# Try out *hello world*
 
 Invoking ```impala --help``` shows available options. 
 As impala currently does not ship with a standard library, ```impala``` emits LLVM files. 
@@ -43,7 +40,7 @@ hello_world.bc to executable
 ./a.out
 ```
 
-## Troubleshooting
+# Troubleshooting
 
 Please make sure that llvm and clang is properly built.
 If you used to many threads (see your ```config.sh```), you may run out of memory during linking.

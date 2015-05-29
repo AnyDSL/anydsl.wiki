@@ -1,27 +1,27 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**
+**Contents**
 
-- [Programming Guide](#programming-guide)
-  - [A First Tutorial](#a-first-tutorial)
-  - [Basics](#basics)
-    - [Casts](#casts)
-    - [Array and ArrayRef](#array-and-arrayref)
-    - [Ranged-based `for`](#ranged-based-for)
-  - [Definitions](#definitions)
-  - [The World](#the-world)
-  - [The C++ `const` qualifier and mutating objects](#the-c-const-qualifier-and-mutating-objects)
-    - [Mutating Lambdas](#mutating-lambdas)
-    - [Mutating Primops and Parameters](#mutating-primops-and-parameters)
-  - [Primops and Local Optimizations](#primops-and-local-optimizations)
+- [Abstract](#abstract)
+- [A First Tutorial](#a-first-tutorial)
+- [Basics](#basics)
+  - [Casts](#casts)
+  - [Array and ArrayRef](#array-and-arrayref)
+  - [Ranged-based `for`](#ranged-based-for)
+- [Definitions](#definitions)
+- [The World](#the-world)
+- [The C++ `const` qualifier and mutating objects](#the-c-const-qualifier-and-mutating-objects)
+  - [Mutating Lambdas](#mutating-lambdas)
+  - [Mutating Primops and Parameters](#mutating-primops-and-parameters)
+- [Primops and Local Optimizations](#primops-and-local-optimizations)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
-# Programming Guide
+# Abstract
 
 This guide describes the most important classes and programming concepts in Thorin. Please make sure to also read about the intermediate representation [Thorin](thorin) itself. This guide assumes that you are already familiar with Thorin.
 
-## A First Tutorial
+# A First Tutorial
 
 Before getting into detail, let us discuss how to manually construct a Thorin representation of the following program:
 
@@ -111,9 +111,9 @@ next->jump(main->param(1), {next->get_value(0, world.type_u32()}));
 
 Please refer to [Braun et al.](http://www.cdl.uni-saarland.de/papers/bbhlmz13cc.pdf) for details about this algorithm.
 
-## Basics
+# Basics
 
-### Casts
+## Casts
 
 Use the `as` method as static cast. An assertion will be raised in the debug version if this cast is not possible during runtime. Moreover, it is checked at compile time whether the target type of the cast is a subtype of the casted type. Thus, prefer the `as` method over an ordinary cast. The `isa` method is a more convenient version of a `dynamic_cast`. It also checks subtyping:
 
@@ -143,7 +143,7 @@ void foo(const Def*) {
 ```
 
 
-### Array and ArrayRef
+## Array and ArrayRef
 
 An `Array` is just a fixed sized array allocated on the heap:
 
@@ -165,12 +165,12 @@ Note that `ArrayRef` has an constructor for [std::initializer_list](http://en.cp
 auto fn_type = world.fn_type({world.type_u32(), world.type_u32(), world.type_u64()}); // fn(u32, u32, u64)
 ```
 
-### Ranged-based `for`
+## Ranged-based `for`
 
 We highly encourage to use C++11's [range-based `for` loop](http://en.wikipedia.org/wiki/C%2B%2B11#Range-based_for_loop) whenever possible.
 Note that the aforementioned `Array` and `ArrayRef` classes work just fine with range-based `for`.
 
-## Definitions
+# Definitions
 
 As outlined in the [Thorin guide](thorin) there exists three possibilities to define values:
 
@@ -216,7 +216,7 @@ Any definitions which become dead and/or unreachable will be deleted after invok
 cleanup_world(w);
 ```
 
-## The World
+# The World
 
 The most important class in AnyDSL is the `World` class. This class serves three main purposes:
 
@@ -224,11 +224,11 @@ The most important class in AnyDSL is the `World` class. This class serves three
 * When constructing primops several local optimizations are performed (see below).
 * The whole program you want to construct lives in a `World` instance. You can create several `World` instances. But these are completely independent of each other. If you mix things across world instances your program is broken.
 
-## The C++ `const` qualifier and mutating objects
+# The C++ `const` qualifier and mutating objects
 
 Once created, primops, types and parameters are immutable. They are internally stored in the `world`; parameters are handled by their `Lambda`. For this reason you will always get `const` pointers to parameters and primops. 
 
-### Mutating Lambdas
+## Mutating Lambdas
 
 However as outlined above, lambdas are mutable. To be on the safe side you will always get `const Def*` objects. If this object is in fact a `Lambda` you want to get rid of the `const` qualifier as lambdas are mutable. Use the `as_lambda` and `isa_lambda` for this purpose:
 
@@ -243,7 +243,7 @@ void foo(const Def* def) {
 }
 ```
 
-### Mutating Primops and Parameters
+## Mutating Primops and Parameters
 
 Primops and Parameters cannot really be mutated. Instead, create a new thing and replace the old node with the new one:
 
@@ -263,7 +263,7 @@ const PrimOp* updated = world.rebuild(add, new_ops);
 add->replace(update);
 ```
 
-## Primops and Local Optimizations
+# Primops and Local Optimizations
 
 When ever you construct a new primop, local optimizations are performed in order to simplify the program under construction. For this reason, `World`'s factory methods always return `const Def*`:
 
