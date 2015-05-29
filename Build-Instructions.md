@@ -13,7 +13,7 @@
 # Build Instructions
 
 ## Quick Build
-```sh
+```bash
 git clone git@github.com:AnyDSL/anydsl.git
 cd anydsl
 cp config.sh.template config.sh
