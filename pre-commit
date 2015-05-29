@@ -1,0 +1,4 @@
+#!/bin/sh
+# install with
+# ln -s pre-commit .git/hooks/pre-commit
+doctoc --title "**Contents**" --github .
