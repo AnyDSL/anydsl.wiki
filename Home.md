@@ -1,2 +1,4 @@
-Welcome to the AnyDSL Wiki pages.
-The table of contents is in the sidebar on the right.
+**AnyDSL is a framework for rapid development of domain-specific languages.**
+
+Welcome to the AnyDSL wiki. 
+Please choose your topic from the sidebar on the right.
