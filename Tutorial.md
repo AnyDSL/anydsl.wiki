@@ -22,14 +22,16 @@ Impala is an imperative language with functional flavoured constructs. This docu
 
 Impala is a language that is designed to write DSLs. As such, it comes with no standard library. You can, however, interface Impala code with C/C++ code easily. The first thing you might want to write is a "Hello, world" program:
 
-    extern "C" {
-        fn println(&[u8]) -> ();
-    }
+```rust
+extern "C" {
+    fn println(&[u8]) -> ();
+}
 
-    extern
-    fn hello() -> () {
-        println("Hello, world !");
-    }
+extern
+fn hello() -> () {
+    println("Hello, world !");
+}
+```
 
 This snippet of Impala code declares two functions:
 
@@ -39,23 +41,27 @@ This snippet of Impala code declares two functions:
 
 To actually run this impala code, you need a host program in C/C++. This is how a typical C program would call the "hello" function from Impala:
 
-    #include <stdio.h>
+```C
+#include <stdio.h>
 
-    extern void hello();
+extern void hello();
 
-    void println(const char* str) {
-        puts(str);
-    }
+void println(const char* str) {
+    puts(str);
+}
 
-    int main(int arc, char** argv) {
-        hello();
-        return 0;
-    }
+int main(int arc, char** argv) {
+    hello();
+    return 0;
+}
+```
 
 Now, to compile and run this code, you can type in a console:
 
-    impala hello.impala -emit-llvm
-    clang hello.c hello.bc -o hello
+```
+impala hello.impala -emit-llvm
+clang hello.c hello.bc -o hello
+```
 
 The impala compiler will generate two files:
 
