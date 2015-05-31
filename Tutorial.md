@@ -70,16 +70,18 @@ You can use either of these files to link the impala code with the C program usi
 
 Variables are declated with **let**, and are immutable by default. Mutables variables are declared with **let mut**. Impala has a type inference system, but the variable can be explicitly typed to resolve ambiguities.
 
-    fn main() -> () {
-        let x = 2;      // inferred type: int
-        let y = 3u;     // inferred type: uint
-        let mut z = x;  // inferred type: mut int
-        let mut w: u32; // explicit type: u32
+```rust
+fn main() -> () {
+    let x = 2;      // inferred type: int
+    let y = 3u;     // inferred type: uint
+    let mut z = x;  // inferred type: mut int
+    let mut w: u32; // explicit type: u32
 
-        z = 4;          // permitted: z is mutable
-        w = 8u;         // permitted: w is mutable
-        // Assignment to x or y is forbidden since they are immutable
-    }
+    z = 4;          // permitted: z is mutable
+    w = 8u;         // permitted: w is mutable
+    // Assignment to x or y is forbidden since they are immutable
+}
+```
 
 Built-in variables types are:
        
@@ -103,62 +105,74 @@ Built-in variables types are:
 
 Constant literals use a suffix to distinguish their types: 3u is of type uint, whereas 5i8 is of type i8. Definite arrays have type [<element type> * size], and indefinite arrays have type [<element type>].
 
-    fn some_arrays() -> () {
-        let a = [1, 2, 3, 4]; // has type [int * 4]
-        let b = [[1, 2, 3], [1, 2, 3], [1, 2, 3]]; // has type [[int * 3] * 3]
-    }
+```rust
+fn some_arrays() -> () {
+    let a = [1, 2, 3, 4]; // has type [int * 4]
+    let b = [[1, 2, 3], [1, 2, 3], [1, 2, 3]]; // has type [[int * 3] * 3]
+}
+```
 
 ## Functions
     
 Function declarations are introduced with the keyword **fn**. Declarations do not need to be global, you can declare a function inside another function.
 
-    fn add_two(i: int) -> int {
-        fn give_me_two(sure: bool) -> int {
-            if sure {
-                2
-            } else {
-                42
-            }
+```rust
+fn add_two(i: int) -> int {
+    fn give_me_two(sure: bool) -> int {
+        if sure {
+            2
+        } else {
+            42
         }
-        i + give_me_two(true)
     }
+    i + give_me_two(true)
+}
+```
 
 Impala is a language based on expressions, hence the last expression of a block is the return value of that block. In the previous example, the function "add_two" returns "i + 2".
 
 Anonymous functions (closures) can be declared with the **||** symbol. The arguments with their respective types must be mentioned between the **|**, and an arrow with the return type must follow.
 
-    fn add_two(i: int) -> int {
-        let give_me_two =
-            |sure: bool| -> int
-                if sure {
-                    2
-                } else {
-                    42
-                };
-        i + give_me_two(true)
-    }
+```rust
+fn add_two(i: int) -> int {
+    let give_me_two =
+        |sure: bool| -> int
+            if sure {
+                2
+            } else {
+                42
+            };
+    i + give_me_two(true)
+}
+```
 
 You can also use the keyword **return** to exit from the function early with a given value. For example, the following code is valid Impala code:
 
-    fn safe_division(i: int, j: int) -> int {
-        if j == 0 {
-            return(0)
-        }
-           
-        i / j
+```rust
+fn safe_division(i: int, j: int) -> int {
+    if j == 0 {
+        return(0)
     }
+        
+    i / j
+}
+```
 
 Since Impala has functional features, it is possible to pass functions around, as parameters or variables. See this example:
 
-    fn safe_division2(i: int, j: int) -> int {
-        let f = safe_division; // type of f is inferred: fn (int, int) -> int
-        let g: fn (int, int) -> int = safe_division2; // explicit type annotation
-        f(i, j)
-    }
+```rust
+fn safe_division2(i: int, j: int) -> int {
+    let f = safe_division; // type of f is inferred: fn (int, int) -> int
+    let g: fn (int, int) -> int = safe_division2; // explicit type annotation
+    f(i, j)
+}
+```
 
-    fn apply_function(f: fn (int) -> int, i: int) -> int {
-        f(i)
-    }
+```rust
+fn apply_function(f: fn (int) -> int, i: int) -> int {
+    f(i)
+}
+```
 
 > Impala also uses CPS (continuation-passing style) internally, and the previous example is actually syntactic sugar for:
 >
@@ -170,120 +184,134 @@ Since Impala has functional features, it is possible to pass functions around, a
 >         i / j
 >     }
 >
-> That is _safe_division_ is a function that never returns and takes a function called _return_ with one integer parameter as last argument.
+> That is ```safe_division``` is a function that never returns and takes a function called _return_ with one integer parameter as last argument.
 
 ## Structures
 
 Records are present in Impala, and take the form of _structures_:
 
-    struct Vector {
-        x: float,
-        y: float,
-        z: float
-    }
+```rust
+struct Vector {
+    x: float,
+    y: float,
+    z: float
+}
 
-    fn x_axis_vector() -> Vector {
-        let foo = Vector {
-             x : 1.0f,
-             y : 0.0f,
-             z : 0.0f
-        };
-        let forty_two = Vector {
-             x : 42.0f,
-             y : 42.0f,
-             z : 42.0f
-        };
-        
-        foo
-    }
+fn x_axis_vector() -> Vector {
+    let foo = Vector {
+            x : 1.0f,
+            y : 0.0f,
+            z : 0.0f
+    };
+    let forty_two = Vector {
+            x : 42.0f,
+            y : 42.0f,
+            z : 42.0f
+    };
+    
+    foo
+}
+```
 
-The dot **.** operator is used to access to one member of a structure:
+The dot ```.``` operator is used to access to one member of a structure:
 
-    fn add_vectors(a: Vector, b: Vector) -> Vector {
-        Vector {
-            x : a.x + b.x,
-            y : a.y + b.y,
-            z : a.z + b.z
-        }
+```rust
+fn add_vectors(a: Vector, b: Vector) -> Vector {
+    Vector {
+        x : a.x + b.x,
+        y : a.y + b.y,
+        z : a.z + b.z
     }
+}
+```
 
 ## Pointers
 
 Impala also features pointers that can be used to interface Impala code with C/C++ or to dynamically allocate memory. In this context, the **&** operator is used in two different places: in a type declaration, where it defines a pointer type, and in an address-taking expression, where it takes the address of some variable. The __*__ operator plays the same role as in C: it dereferences the pointer.
 
-    fn main() -> () {
-        let mut x = 5; // variables have to be declared mutable if you want to take their address
-        let p0 = &x;
-        let mut p1 = &x;
+```rust
+fn main() -> () {
+    let mut x = 5; // variables have to be declared mutable if you want to take their address
+    let p0 = &x;
+    let mut p1 = &x;
 
-        // p0 has only read access to the variable pointed
-        let y = *p0;
-        *p1 = 8;
-    }
+    // p0 has only read access to the variable pointed
+    let y = *p0;
+    *p1 = 8;
+}
+```
 
 Memory allocation is controlled by the **~** operator, which allocates one element of the given type and initializes it with the given value:
 
-    fn alloc_test() -> () {
-        let mut x = ~5;                                         // x is of type mut ~int
-        let mut y = ~Vector { x : 0.0f, y : 0.0f, z : 1.0f };   // y is of type mut ~Vector
-        x = ~3;
-        y.x = 1.0f;
-    }
+```rust
+fn alloc_test() -> () {
+    let mut x = ~5;                                         // x is of type mut ~int
+    let mut y = ~Vector { x : 0.0f, y : 0.0f, z : 1.0f };   // y is of type mut ~Vector
+    x = ~3;
+    y.x = 1.0f;
+}
+```
 
 ## Control Structures
 
 Various imperative control flow structures are available in Impala: **for**, **while**, **if**/**else**. Here are some examples of how to use them:
 
-    fn sign(a: int) -> int {
-        if a > 0 {
-            1
-        } else if a < 0 {
-            -1
-        } else {
-            0
-        }
+```rust
+fn sign(a: int) -> int {
+    if a > 0 {
+        1
+    } else if a < 0 {
+        -1
+    } else {
+        0
+    }
+}
+
+fn log(a: int) -> int {
+    let mut p = 1;
+    let mut q = 0;
+
+    while p < a {
+        p *= 2;
+        q += 1;
     }
 
-    fn log(a: int) -> int {
-        let mut p = 1;
-        let mut q = 0;
-
-        while p < a {
-            p *= 2;
-            q += 1;
-        }
-
-        q
-    }
+    q
+}
+```
 
 Impala provides syntactic sugar for the **for** protocol. This allows to define custom iterating functions that can be used with the **for** construct: a user-defined iterating function which takes as last parameter the body of the for loop, can be expressed using the **for** construct. See this example:
 
-    fn range(mut a: int, b: int, body: fn (int) -> ()) -> () {
-        while a < b {
-            body(a);
-            a += 1;
-        }
+```rust
+fn range(mut a: int, b: int, body: fn (int) -> ()) -> () {
+    while a < b {
+        body(a);
+        a += 1;
     }
+}
 
-    fn sum() -> int {
-        let mut s = 0
-        // this is syntactic sugar for:
-        // range(0, 128, |i| {
-        //     s += s * 2 + 1;
-        // });
-        for i in range(0, 128) {
-            s += s * 2 + 1;
-        }
-        s
+fn sum() -> int {
+    let mut s = 0
+    // this is syntactic sugar for:
+    // range(0, 128, |i| {
+    //     s += s * 2 + 1;
+    // });
+    for i in range(0, 128) {
+        s += s * 2 + 1;
     }
+    s
+}
+```
 
 ## Casts
 
 Impala supports type conversions using the cast expression:
 
-    // Converts an integer to a floating point value
-    fn int_to_float(i: int) -> float {
-        i as float 
-    }
+```rust
+// Converts an integer to a floating point value
+fn int_to_float(i: int) -> float {
+    i as float 
+}
+```
 
 Converting from floating point to integer truncates the value. Conversions can also happen from definite to indefinite array types.
