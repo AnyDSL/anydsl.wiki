@@ -201,9 +201,9 @@ The dot **.** operator is used to access to one member of a structure:
 
     fn add_vectors(a: Vector, b: Vector) -> Vector {
         Vector {
-            x: a.x + b.x,
-            y: a.y + b.y,
-            z: a.z + b.z
+            x : a.x + b.x,
+            y : a.y + b.y,
+            z : a.z + b.z
         }
     }
 
@@ -224,8 +224,8 @@ Impala also features pointers that can be used to interface Impala code with C/C
 Memory allocation is controlled by the **~** operator, which allocates one element of the given type and initializes it with the given value:
 
     fn alloc_test() -> () {
-        let mut x = ~5;                                      // x is of type mut ~int
-        let mut y = ~Vector { x: 0.0f, y: 0.0f, z: 1.0f };   // y is of type mut ~Vector
+        let mut x = ~5;                                         // x is of type mut ~int
+        let mut y = ~Vector { x : 0.0f, y : 0.0f, z : 1.0f };   // y is of type mut ~Vector
         x = ~3;
         y.x = 1.0f;
     }
