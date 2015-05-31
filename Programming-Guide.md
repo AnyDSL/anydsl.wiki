@@ -19,7 +19,7 @@
 
 # Abstract
 
-This guide describes the most important classes and programming concepts in Thorin. Please make sure to also read about the intermediate representation [Thorin](thorin) itself. This guide assumes that you are already familiar with Thorin.
+This guide describes the most important classes and programming concepts in Thorin. Please make sure to also read about the intermediate representation [Thorin][Language Reference Manual] itself. This guide assumes that you are already familiar with Thorin.
 
 # A First Tutorial
 
