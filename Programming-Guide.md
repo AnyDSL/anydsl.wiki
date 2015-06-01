@@ -313,7 +313,7 @@ When ever you construct a new primop, local optimizations are performed in order
 For this reason, `World`'s factory methods always return `const Def*`:
 
 ```cpp
-const Def* def = world.arithop_add(world.literal_u32(1), world.literal_u32(2));
+auto def = world.arithop_add(world.literal_u32(1), world.literal_u32(2));
 // def is NOT an ArithOp; it is a PrimLit of value 3
 ```
 
@@ -322,8 +322,8 @@ And there really is no reason to do this.
 It may even be the case that due to the built-in common subexpression elimination you get a pointer to a definition you have already built:
 
 ```cpp
-const Def* def1 = world.arithop_add(a, b);
+auto def1 = world.arithop_add(a, b);
 // ...
-const Def* def2 = world.arithop_add(a, b);
+auto def2 = world.arithop_add(a, b);
 // def1 == def2 due to the built-in CSE
 ```
