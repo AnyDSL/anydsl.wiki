@@ -61,7 +61,8 @@ Now let us construct this program with the C++ API:
 World world; // serves as container for our program
 
 // create the four functions:
-auto main = world.lambda(world.fn_type({world.type_u32(), world.fn_type({world.type_u32()})}));
+auto main = world.lambda(world.fn_type(
+                    {world.type_u32(), world.fn_type({world.type_u32()})}));
 auto if_then = world.lambda(); // defaults to 'fn()'
 auto if_else = world.lambda(); // defaults to 'fn()'
 auto next = world.lambda(world.fn_type({world.type_u32()}));
@@ -84,9 +85,11 @@ For this reason, AnyDSL offers a built-in SSA construction algorithm. Simply cre
 World world; // serves as container for our program
 
 // create the four functions:
-auto main = world.lambda(world.fn_type({world.type_u32(), world.fn_type({world.type_u32()})}));
-auto if_then = world.basicblock(); // same as world.lambda() but this time if_then is "unsealed"
-auto if_else = world.basicblock(); // same as world.lambda() but this time if_else is "unsealed"
+auto main = world.lambda(world.fn_type(
+                    {world.type_u32(), world.fn_type({world.type_u32()})}));
+// same as world.lambda() but this time if_then/if_else is "unsealed"
+auto if_then = world.basicblock(); 
+auto if_else = world.basicblock();
 auot next = world.lambda(world.fn_type({world.type_u32()}));
 
 // create comparison:
