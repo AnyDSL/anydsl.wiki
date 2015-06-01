@@ -119,14 +119,22 @@ Please refer to [Braun et al.](http://www.cdl.uni-saarland.de/papers/bbhlmz13cc.
 
 ## Casts
 
-Use the `as` method as static cast. An assertion will be raised in the debug version if this cast is not possible during runtime. Moreover, it is checked at compile time whether the target type of the cast is a subtype of the casted type. Thus, prefer the `as` method over an ordinary cast. The `isa` method is a more convenient version of a `dynamic_cast`. It also checks subtyping:
+Use the `as` method as static cast. 
+An assertion will be raised in the debug version if this cast is not possible during runtime. 
+Moreover, it is checked at compile time whether the target type of the cast is a subtype of the casted type. 
+Thus, prefer the `as` method over an ordinary cast. 
 
+Similarly, The `isa` method is a more convenient version of a `dynamic_cast`. 
+It also checks subtyping like ```as```:
 ```cpp
-const T* a = foo->isa<T>(); // short hand for: const T* t = dynamic_cast<const T*>(foo)
-      T* b = foo->isa<T>(); // short hand for:       T* t = dynamic_cast<      T*>(foo)
-
-const T* a = foo->as<T>();  // short hand for: const T* t = static_cast<const T*>(foo)
-      T* b = foo->as<T>();  // short hand for:       T* t = static_cast<      T*>(foo)
+// short hand for: const T* t = static_cast <const T*>(foo)
+const T* a = foo->as<T>(); 
+// short hand for:       T* t = static_cast <      T*>(foo)
+      T* b = foo->as<T>(); 
+// short hand for: const T* t = dynamic_cast<const T*>(foo)
+const T* a = foo->isa<T>(); 
+// short hand for:       T* t = dynamic_cast<      T*>(foo)
+      T* b = foo->isa<T>(); 
 ```
 
 Note that in C++ you can do the following to build a "type-if":
