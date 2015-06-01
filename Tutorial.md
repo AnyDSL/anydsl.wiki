@@ -237,7 +237,8 @@ Impala also features pointers that can be used to interface Impala code with C/C
 
 ```rust
 fn main() -> () {
-    let mut x = 5; // variables have to be declared mutable if you want to take their address
+    // variables have to be declared mutable if you want to take their address
+    let mut x = 5; 
     let p0 = &x;
     let mut p1 = &x;
 
@@ -251,8 +252,10 @@ Memory allocation is controlled by the **~** operator, which allocates one eleme
 
 ```rust
 fn alloc_test() -> () {
-    let mut x = ~5;                                         // x is of type mut ~int
-    let mut y = ~Vector { x : 0.0f, y : 0.0f, z : 1.0f };   // y is of type mut ~Vector
+    // x is of type mut ~int
+    let mut x = ~5;                                         
+    // y is of type mut ~Vector
+    let mut y = ~Vector { x : 0.0f, y : 0.0f, z : 1.0f };   
     x = ~3;
     y.x = 1.0f;
 }
