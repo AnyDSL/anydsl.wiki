@@ -95,7 +95,8 @@ auot next = world.lambda(world.fn_type({world.type_u32()}));
 // create comparison:
 auto cmp = world.relop_cmp_eq(main->param(0), world.literal_u32(0));
 
-// seal "basic blocks" as soon as possible, i.e., you promise to not add additional predecessors later on
+// seal "basic blocks" as soon as possible, 
+// i.e., you promise to not add additional predecessors later on
 main->branch(cmp, if_then, if_else);
 if_then->seal();
 if_else->seal();
