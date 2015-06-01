@@ -55,7 +55,7 @@ As a _rough_ rule of thumb create one .cpp/.h pair for each class. However, ther
 * Indentation width is 4 spaces
 * You may want to set these options in your `~/.vimrc` if you are a Vim user:
 
-```
+```vim
 set expandtab
 set autoindent
 set shiftround
