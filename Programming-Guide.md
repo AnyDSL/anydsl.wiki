@@ -140,13 +140,14 @@ const T* a = foo->isa<T>();
 Note that in C++ you can do the following to build a "type-if":
 
 ```cpp
-void foo(const Def*) {
+void foo(Def def) {
     if (auto primop = def->isa<PrimOp>()) {
         // do sth with primop
     else if (auto param = def->isa<Param>()) {
         // do sth with param
     } else {
-        auto lambda = def->as<Lambda>(); // must be a Lambda; there are only three kinds of definitions
+        // must be a Lambda; there are only three kinds of definitions
+        const Lambda* lambda = def->as<Lambda>(); 
         // you can also get rid of const in the case of a Lambda (see below)
         Lambda* lambda = def->as_lambda();
         // do sth with lambda
@@ -166,7 +167,9 @@ Array<int> a(10); // an array of 10 ints
 An `ArrayRef` _points_ to an `Array`, `std::vector` or a C-style array:
 
 ```cpp
-ArrayRef<int> ref(a); // points to 'a', no additional dynamic memory operations (heap operations) are performed
+// points to 'a', 
+// no additional dynamic memory operations (heap operations) are performed
+ArrayRef<int> ref(a); 
 ```
 
 This is the preferred class when passing a list of things to functions. AnyDSL makes heavy use of this. Remember that `ArrayRef` already _is_ the reference. So pass this class _as value_ to other functions. References to an `ArrayRef` are almost always superfluous.
