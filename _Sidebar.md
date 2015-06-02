@@ -7,10 +7,10 @@
 **Impala**
 
 * [[Tutorial]]
-* [Doxygen](todo)
+* [Doxygen](http://anydsl.github.io/doxygen/impala/)
 
 **Thorin**
 
 * [[Programming Guide]]
 * [[Language Reference Manual]]
-* [Doxygen](todo)
+* [Doxygen](http://anydsl.github.io/doxygen/thorin/)
