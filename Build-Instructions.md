@@ -42,5 +42,5 @@ hello_world.bc to executable
 
 # Troubleshooting
 
-Please make sure that llvm and clang is properly built.
-If you used to many threads (see your ```config.sh```), you may run out of memory during linking.
+Please make sure that LLVM and clang is properly built.
+If you used too many threads (see your ```config.sh```), you may run out of memory during linking.
