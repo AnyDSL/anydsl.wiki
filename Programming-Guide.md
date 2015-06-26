@@ -198,10 +198,10 @@ As outlined in the Thorin [[Language Reference Manual]] there exists three possi
 2. lambdas and
 3. their parameters.
 
-Each definition inherits from the `Def` class. 
-A `Primop` class inheriting from `Def` is the base class for all primops. 
-The `Lambda` class (also inheriting from `Def`) represents a function. 
-Once created, a `Lambda` instance automatically creates its parameters (represented by the `Param` class which is the third and last class inheriting from `Def`):
+Each definition inherits from the [Def](http://anydsl.github.io/doxygen/thorin/classthorin_1_1_def.html) class. 
+A `Primop` class inheriting from [Def](http://anydsl.github.io/doxygen/thorin/classthorin_1_1_def.html) is the base class for all primops. 
+The `Lambda` class (also inheriting from [Def](http://anydsl.github.io/doxygen/thorin/classthorin_1_1_def.html)) represents a function. 
+Once created, a `Lambda` instance automatically creates its parameters (represented by the `Param` class which is the third and last class inheriting from [Def](http://anydsl.github.io/doxygen/thorin/classthorin_1_1_def.html)):
 
 ```cpp
 World w;
@@ -248,13 +248,13 @@ cleanup_world(w);
 
 # The World
 
-The most important class in AnyDSL is the `World` class. This class serves three main purposes:
+The most important class in AnyDSL is the [World](http://anydsl.github.io/doxygen/thorin/classthorin_1_1_world.html) class. This class serves three main purposes:
 
 * It is a factory class to construct functions, primops and types. 
-  The constructor of the actual classes are private. Always use `World`'s factory methods to retrieve an instance of your node.
+  The constructor of the actual classes are private. Always use [World](http://anydsl.github.io/doxygen/thorin/classthorin_1_1_world.html)'s factory methods to retrieve an instance of your node.
 * When constructing primops several local optimizations are performed (see below).
-* The whole program you want to construct lives in a `World` instance. 
-  You can create several `World` instances. 
+* The whole program you want to construct lives in a [World](http://anydsl.github.io/doxygen/thorin/classthorin_1_1_world.html) instance. 
+  You can create several [World](http://anydsl.github.io/doxygen/thorin/classthorin_1_1_world.html) instances. 
   But these are completely independent of each other. 
   If you mix things across world instances your program is broken.
 
@@ -294,7 +294,7 @@ const PrimOp* new_primop = ...;
 old_primop->replace(new_primop);
 ```
 
-From now on, `old_primop` still lives in the `World` but it is dead. 
+From now on, `old_primop` still lives in the [World](http://anydsl.github.io/doxygen/thorin/classthorin_1_1_world.html) but it is dead. 
 Unless you create new users for `old_primop` it will be wiped out as dead code after the next invocation of `World::cleanup()`. 
 Maybe you want to "update" the second operand of some primop. 
 You can do this by "rebuilding" the primop in question:
@@ -310,7 +310,7 @@ add->replace(update);
 # Primops and Local Optimizations
 
 When ever you construct a new primop, local optimizations are performed in order to simplify the program under construction. 
-For this reason, `World`'s factory methods always return `Def`:
+For this reason, [World](http://anydsl.github.io/doxygen/thorin/classthorin_1_1_world.html)'s factory methods always return [Def](http://anydsl.github.io/doxygen/thorin/classthorin_1_1_def.html):
 
 ```cpp
 auto def = world.arithop_add(world.literal_u32(1), world.literal_u32(2));
