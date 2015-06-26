@@ -70,7 +70,7 @@ auto if_else = world.lambda(); // defaults to 'fn()'
 auto next = world.lambda(world.fn_type({world.type_u32()}));
 
 // create comparison:
-const Def* cmp = world.relop_cmp_eq(main->param(0), world.literal_u32(0));
+auto cmp = world.relop_cmp_eq(main->param(0), world.literal_u32(0));
 
 // wire lambdas
 main->branch(cmp, if_then, if_else);
@@ -272,13 +272,13 @@ If this object is in fact a `Lambda` you want to get rid of the `const` qualifie
 Use the `as_lambda` and `isa_lambda` for this purpose:
 
 ```cpp
-void foo(const Def* def) {
-    if (Lambda* lambda = def->isa_lambda()) { // dynamic_cast
+void foo(Def def) {
+    if (auto lambda = def->isa_lambda()) { // dynamic_cast
         // you may now mutate 'lambda'
     }
     //...
     // static_cast (checked in the debug version)
-    Lambda* lambda = def->as_lambda(); 
+    auto lambda = def->as_lambda(); 
     // you may now mutate 'lambda'
 }
 ```
@@ -300,17 +300,17 @@ Maybe you want to "update" the second operand of some primop.
 You can do this by "rebuilding" the primop in question:
 
 ```cpp
-const ArithOp* add = ...;
-Array<const Def*> new_ops = add.ops();
+Def add = ...;
+Array<Def> new_ops = add.ops();
 new_ops[1] = world.literal_u32(42);
-const PrimOp* updated = world.rebuild(add, new_ops);
+Def updated = world.rebuild(add, new_ops);
 add->replace(update);
 ```
 
 # Primops and Local Optimizations
 
 When ever you construct a new primop, local optimizations are performed in order to simplify the program under construction. 
-For this reason, `World`'s factory methods always return `const Def*`:
+For this reason, `World`'s factory methods always return `Def`:
 
 ```cpp
 auto def = world.arithop_add(world.literal_u32(1), world.literal_u32(2));
