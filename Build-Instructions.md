@@ -42,5 +42,12 @@ hello_world.bc to executable
 
 # Troubleshooting
 
-Please make sure that LLVM and clang is properly built.
-If you used too many threads (see your ```config.sh```), you may run out of memory during linking.
+* Please make sure that LLVM and clang is properly built.
+  If you used too many threads (see your ```config.sh```), you may run out of memory during linking.
+
+* Both Thorin and Impala's cmake-based build system use *globbing* to specifiy their sources.
+  This means, every ```*.cpp``` file in the source tree is considered a source file.
+  The drawback is, though, that cmake is confused when you add or remove source files.
+  This happens often when switching between branches.
+  You must ```touch CMakeLists.txt``` to workaround this issue.
+  See http://stackoverflow.com/questions/1027247/best-way-to-specify-sourcefiles-in-cmake.
