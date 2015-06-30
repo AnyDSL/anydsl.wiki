@@ -50,4 +50,4 @@ hello_world.bc to executable
   The drawback is, though, that cmake is confused when you add or remove source files.
   This happens often when switching between branches.
   You must ```touch CMakeLists.txt``` to workaround this issue.
-  See http://stackoverflow.com/questions/1027247/best-way-to-specify-sourcefiles-in-cmake.
+  See this [stackoverflow question](http://stackoverflow.com/questions/1027247/best-way-to-specify-sourcefiles-in-cmake) for more information.
