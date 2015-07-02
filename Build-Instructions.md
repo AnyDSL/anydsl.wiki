@@ -42,6 +42,9 @@ hello_world.bc to executable
 
 # Troubleshooting
 
+* The build script assumes that you have a GitHub account with a working ssh-key for cloning the other accounts.
+  See [Generating SSH keys](https://help.github.com/articles/generating-ssh-keys) in the [GitHub Help](https://help.github.com/) for help on this issue.
+
 * Please make sure that LLVM and clang is properly built.
   If you used too many threads (see your ```config.sh```), you may run out of memory during linking.
 
