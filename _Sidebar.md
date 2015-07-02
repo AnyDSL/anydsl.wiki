@@ -12,6 +12,6 @@
 
 **Thorin**
 
-* [[Programming Guide]]
 * [[Language Reference Manual]]
+* [[Programming Guide]]
 * [Doxygen](http://anydsl.github.io/doxygen/thorin/)
