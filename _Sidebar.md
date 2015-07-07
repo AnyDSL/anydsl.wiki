@@ -5,12 +5,12 @@
 * [[Coding Style]]
 * [AnyDSL](http://anydsl.github.io)
 
-**Impala**
+**[Impala](https://github.com/AnyDSL/impala)**
 
 * [[Tutorial]]
 * [Doxygen](http://anydsl.github.io/doxygen/impala/)
 
-**Thorin**
+**[Thorin](https://github.com/AnyDSL/thorin)**
 
 * [[Language Reference Manual]]
 * [[Programming Guide]]
