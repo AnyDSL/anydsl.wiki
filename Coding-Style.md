@@ -218,10 +218,10 @@ switch (i_) {
 
 ## Classes
 
-* UseCamelCaseForClassNames
-* use\_snake\_case\_for\_method\_names
+* `UseCamelCaseForClassNames`
+* `use\_snake\_case\_for\_method\_names`
+* `use\_a\_underscore\_suffix\_for\_private\_member\_variables\_`
 * Name methods returning a `bool` with a starting `is_` or `has_` as appropriate
-* use\_a\_underscore\_suffix\_for\_private\_member\_variables\_
 * Use one line per item in an init list starting with the colon or comma character
 * Start in a class with the constructor
 * Then the destructor
