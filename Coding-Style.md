@@ -18,7 +18,7 @@
 
 # General Hints
 
-* Avoid ['copy & paste](http://en.wikipedia.org/wiki/Copy_and_paste_programming) *at all cost*. Do whatever is necessary to avoid it! The maintainer will ban 'copy & paste' code and will not integrate any patches containing 'copy & paste' code.
+* Avoid [copy & paste](http://en.wikipedia.org/wiki/Copy_and_paste_programming) *at all cost*. Do whatever is necessary to avoid it! The maintainer will ban 'copy & paste' code and will not integrate any patches containing 'copy & paste' code.
 * Small is beautiful. Try to reduce the code size whenever you can.
 * Try to reuse the existing infrastructure whenever possible. Sometimes you can reuse the infrastructure by slightly enhancing it. Always prefer this approach instead of coding something completely new.
 * In the case you really need something new, try to think how your solution can be made more general. Thus, others with slightly similar goals can reuse your solution.
@@ -219,8 +219,8 @@ switch (i_) {
 ## Classes
 
 * `UseCamelCaseForClassNames`
-* `use\_snake\_case\_for\_method\_names`
-* `use\_a\_underscore\_suffix\_for\_private\_member\_variables\_`
+* `use_snake_case_for_method_names`
+* `use_an_underscore_suffix_for_private_member_variables_`
 * Name methods returning a `bool` with a starting `is_` or `has_` as appropriate
 * Use one line per item in an init list starting with the colon or comma character
 * Start in a class with the constructor
