@@ -187,7 +187,7 @@ fn apply_function(f: fn (int) -> int, i: int) -> int {
 >         return(0)
 >     }
 >        
->     i / j
+>     return(i / j)
 > }
 > ```
 > That is ```safe_division``` is a function that never returns and takes a function called _return_ with one integer parameter as last argument.
