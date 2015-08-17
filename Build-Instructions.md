@@ -35,8 +35,8 @@ We link via ```clang``` small C-wrappers to communicate with the outside world a
 cd impala/test
 clang infrastructure/call_impala_main.c -O2 -c    # compile wrappers
 impala --emit-llvm -O2 codegen/hello_world.impala # produce hello_world.bc
-clang hello_world.bc call_impala_main.o           # link wrapper and 
-                                                  # hello_world.bc to executable
+clang hello_world.bc call_impala_main.o       # link wrapper and hello_world.bc 
+                                              # to executable
 ./a.out
 ```
 
