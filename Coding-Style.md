@@ -23,7 +23,8 @@
 * Try to reuse the existing infrastructure whenever possible. Sometimes you can reuse the infrastructure by slightly enhancing it. Always prefer this approach instead of coding something completely new.
 * In the case you really need something new, try to think how your solution can be made more general. Thus, others with slightly similar goals can reuse your solution.
 * If you feel, that some of the following rules breaks the beauty/formatting of one particular code snippet, feel free to ignore the rule.
-* Comment your code but *do not comment the obvious*.
+* Do not over-comment your code. See http://blog.codinghorror.com/coding-without-comments/.
+* Do not comment the obvious.
 Example:
 
 ```cpp
