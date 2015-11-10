@@ -44,7 +44,7 @@ To actually run this impala code, you need a host program in C/C++. This is how 
 ```C
 #include <stdio.h>
 
-extern void hello();
+extern "C" void hello();
 
 void println(const char* str) {
     puts(str);
