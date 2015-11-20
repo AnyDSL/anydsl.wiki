@@ -93,7 +93,7 @@ auto main = world.lambda(world.fn_type(
 // same as world.lambda() but this time if_then/if_else is "unsealed"
 auto if_then = world.basicblock(); 
 auto if_else = world.basicblock();
-auot next = world.lambda(world.fn_type({world.type_u32()}));
+auto next = world.lambda(world.fn_type({world.type_u32()}));
 
 // create comparison:
 auto cmp = world.relop_cmp_eq(main->param(0), world.literal_u32(0));
