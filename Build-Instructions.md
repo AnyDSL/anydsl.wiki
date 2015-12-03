@@ -15,17 +15,10 @@
 git clone git@github.com:AnyDSL/anydsl.git
 cd anydsl
 cp config.sh.template config.sh
-```
-You may want to fine-tune ```config.sh```.
-
-If you have a working GitHub account with a working [SSH key](https://help.github.com/articles/generating-ssh-keys) do:
-```bash
 ./setup.sh
 ```
-Otherwise, do:
-```bash
-./setup.sh https
-```
+You may also want to fine-tune ```config.sh```.
+In particular, if you don't have a GitHub account with a working [SSH key](https://help.github.com/articles/generating-ssh-keys), set ```: ${HTTPS:=true}```.
 This will clone all repositories via https.
 
 # Verify your Installation
