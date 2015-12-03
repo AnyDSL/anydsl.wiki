@@ -10,13 +10,22 @@
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
 # Quick Build
+
 ```bash
 git clone git@github.com:AnyDSL/anydsl.git
 cd anydsl
 cp config.sh.template config.sh
+```
+You may want to fine-tune ```config.sh```.
+If you have a working GitHub account with a working [SSH key](https://help.github.com/articles/generating-ssh-keys) do:
+```bash
 ./setup.sh
 ```
-You may also want to fine-tune ```config.sh``` before running ```setup.sh```.
+Otherwise, do:
+```bash
+./setup.sh https
+```
+This will clone all repositories via https.
 
 # Verify your Installation
 
@@ -41,9 +50,6 @@ clang hello_world.bc call_impala_main.o
 ```
 
 # Troubleshooting
-
-* The build script assumes that you have a GitHub account with a working ssh-key for cloning the other accounts.
-  See [Generating SSH keys](https://help.github.com/articles/generating-ssh-keys) in the [GitHub Help](https://help.github.com/) for help on this issue.
 
 * Please make sure that LLVM and clang is properly built.
   If you used too many threads (see your ```config.sh```), you may run out of memory during linking.
