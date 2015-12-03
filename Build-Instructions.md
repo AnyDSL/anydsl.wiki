@@ -17,6 +17,7 @@ cd anydsl
 cp config.sh.template config.sh
 ```
 You may want to fine-tune ```config.sh```.
+
 If you have a working GitHub account with a working [SSH key](https://help.github.com/articles/generating-ssh-keys) do:
 ```bash
 ./setup.sh
