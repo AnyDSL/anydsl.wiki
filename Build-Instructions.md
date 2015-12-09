@@ -50,10 +50,8 @@ If you used too many threads (see your ```config.sh```), you may run out of memo
 
 # Additional Tips
 
-* 
+* Install the [yComp](http://pp.ipd.kit.edu/firm/yComp) graph viewer to visualize Thorin graphs:
 ```bash
 ./scripts/install_ycomp.sh <install_dir>
 ```
-Installs the [yComp](http://pp.ipd.kit.edu/firm/yComp) graph viewer to visualize Thorin graphs.
-*
-asdf
+* TODO
