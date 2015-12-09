@@ -7,6 +7,9 @@
 - [Try out *hello world*](#try-out-hello-world)
 - [Troubleshooting](#troubleshooting)
 - [Additional Tips](#additional-tips)
+  - [yComp](#ycomp)
+  - [Wiki](#wiki)
+  - [Web Pages and Doxygen](#web-pages-and-doxygen)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -76,3 +79,16 @@ Now you can bump the online doxygen help with:
 ./scripts/update.sh (thorin | impala) [commit_sha1]
 ```
 If you don't spedify a commit hash, ```master``` will be used.
+
+## Vim
+
+If you like [Vim](http://www.vim.org/), you might also like:
+```bash
+./scripts/setup_vim_projects.sh
+```
+As mentioned by the script, put this in your ```~.vimrc``` in order to automatically set you ```make``` variable in Vim:
+```vimscript
+if filereadable(".project.vim")
+    source .project.vim
+endif"
+```
