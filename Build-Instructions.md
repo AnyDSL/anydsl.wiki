@@ -51,15 +51,23 @@ If you used too many threads (see your ```config.sh```), you may run out of memo
 
 # Additional Tips
 
-* Install the [yComp](http://pp.ipd.kit.edu/firm/yComp) graph viewer to visualize Thorin graphs:
+## yComp
+
+Install the [yComp](http://pp.ipd.kit.edu/firm/yComp) graph viewer to visualize Thorin graphs:
 ```bash
 ./scripts/install_ycomp.sh <install_dir>
 ```
-* Setup this wiki with a git hook to automatically generate a table of contents:
+
+## Wiki
+
+Setup this wiki with a git hook to automatically generate a table of contents:
 ```bash
 ./scripts/setup_wiki.sh
 ```
-* Setup web pages with:
+
+## Web Pages and Doxygen
+
+Setup web pages with:
 ```bash
 ./scripts/setup_wiki.sh
 ```
