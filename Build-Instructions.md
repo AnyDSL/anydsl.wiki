@@ -88,7 +88,7 @@ If you like [Vim](http://www.vim.org/), you might also like:
 ```bash
 ./scripts/setup_vim_projects.sh
 ```
-As mentioned by the script, put this in your ```~.vimrc``` in order to automatically set you ```make``` variable in Vim:
+As mentioned by the script, put this in your ```~.vimrc``` in order to automatically set your ```make``` variable in Vim:
 ```vimscript
 if filereadable(".project.vim")
     source .project.vim
