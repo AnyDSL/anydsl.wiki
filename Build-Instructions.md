@@ -10,6 +10,7 @@
   - [yComp](#ycomp)
   - [Wiki](#wiki)
   - [Web Pages and Doxygen](#web-pages-and-doxygen)
+  - [Vim](#vim)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -67,6 +68,7 @@ Setup this wiki with a git hook to automatically generate a table of contents:
 ```bash
 ./scripts/setup_wiki.sh
 ```
+You need [doctoc](https://github.com/thlorenz/doctoc) installed for this magic to work
 
 ## Web Pages and Doxygen
 
@@ -90,5 +92,5 @@ As mentioned by the script, put this in your ```~.vimrc``` in order to automatic
 ```vimscript
 if filereadable(".project.vim")
     source .project.vim
-endif"
+endif
 ```
