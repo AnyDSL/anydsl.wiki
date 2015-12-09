@@ -6,6 +6,7 @@
 - [Verify your Installation](#verify-your-installation)
 - [Try out *hello world*](#try-out-hello-world)
 - [Troubleshooting](#troubleshooting)
+- [Additional Tips](#additional-tips)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -54,4 +55,16 @@ If you used too many threads (see your ```config.sh```), you may run out of memo
 ```bash
 ./scripts/install_ycomp.sh <install_dir>
 ```
-* TODO
+* Setup this wiki with a git hook to automatically generate a table of contents:
+```bash
+./scripts/setup_wiki.sh
+```
+* Setup web pages with:
+```bash
+./scripts/setup_wiki.sh
+```
+Now you can bump the online doxygen help with:
+```bash
+./scripts/update.sh (thorin | impala) [commit_sha1]
+```
+If you don't spedify a commit hash, ```master``` will be used.
