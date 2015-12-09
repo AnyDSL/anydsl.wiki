@@ -45,5 +45,15 @@ clang hello_world.bc call_impala_main.o
 
 # Troubleshooting
 
-* Please make sure that LLVM and clang is properly built.
-  If you used too many threads (see your ```config.sh```), you may run out of memory during linking.
+Please make sure that LLVM and clang is properly built.
+If you used too many threads (see your ```config.sh```), you may run out of memory during linking.
+
+# Additional Tips
+
+* 
+```bash
+./scripts/install_ycomp.sh <install_dir>
+```
+Installs the [yComp](http://pp.ipd.kit.edu/firm/yComp) graph viewer to visualize Thorin graphs.
+*
+asdf
