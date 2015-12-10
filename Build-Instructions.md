@@ -6,11 +6,6 @@
 - [Verify your Installation](#verify-your-installation)
 - [Try out *hello world*](#try-out-hello-world)
 - [Troubleshooting](#troubleshooting)
-- [Additional Tips](#additional-tips)
-  - [yComp](#ycomp)
-  - [Wiki](#wiki)
-  - [Web Pages and Doxygen](#web-pages-and-doxygen)
-  - [Vim](#vim)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 

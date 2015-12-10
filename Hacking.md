@@ -1,26 +1,19 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Contents**
+
+- [Tools](#tools)
+  - [yComp](#ycomp)
+  - [Vim](#vim)
+    - [Setting the ```make``` Variable](#setting-the-make-variable)
+    - [Syntax Highlighting](#syntax-highlighting)
+- [Web Stuff](#web-stuff)
+  - [Wiki](#wiki)
+  - [Web Pages and Doxygen](#web-pages-and-doxygen)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 Here, you'll find some information about hacking on and debugging AnyDSL.
-
-# Web Stuff
-
-## Wiki
-
-Setup this wiki with a git hook to automatically generate a table of contents:
-```bash
-./scripts/setup_wiki.sh
-```
-You need [doctoc](https://github.com/thlorenz/doctoc) installed for this magic to work
-
-## Web Pages and Doxygen
-
-Setup web pages with:
-```bash
-./scripts/setup_wiki.sh
-```
-Now you can bump the online doxygen help with:
-```bash
-./scripts/update.sh (thorin | impala) [commit_sha1]
-```
-If you don't spedify a commit hash, ```master``` will be used.
 
 # Tools
 
@@ -53,3 +46,36 @@ ln -s anydsl/vim/ftdetect/* ~/.vim/ftdetect/.
 ln -s anydsl/vim/syntax/* ~/.vim/syntax/.
 ```
 This enables syntax highlighting for Impala and Thorin.
+
+# Hacking
+
+## Breakpoints
+
+TODO
+
+# Logging
+
+TODO
+
+# Web Stuff
+
+## Wiki
+
+Setup this wiki with a git hook to automatically generate a table of contents:
+```bash
+./scripts/setup_wiki.sh
+```
+You need [doctoc](https://github.com/thlorenz/doctoc) installed for this magic to work.
+
+## Web Pages and Doxygen
+
+Setup web pages with:
+```bash
+./scripts/setup_wiki.sh
+```
+Now you can bump the online doxygen help with:
+```bash
+./scripts/update.sh (thorin | impala) [commit_sha1]
+```
+If you don't spedify a commit hash, ```master``` will be used.
+
