@@ -74,7 +74,7 @@ You need [doctoc](https://github.com/thlorenz/doctoc) installed for this magic t
 
 Setup web pages with:
 ```bash
-./scripts/setup_wiki.sh
+./scripts/setup_web_pages.sh
 ```
 Now you can bump the online doxygen help with:
 ```bash
