@@ -11,6 +11,7 @@
   - [Pointers](#pointers)
   - [Control Structures](#control-structures)
   - [Casts](#casts)
+  - [Inline Assembly](#inline-assembly)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -324,3 +325,44 @@ fn int_to_float(i: int) -> float {
 ```
 
 Converting from floating point to integer truncates the value. Conversions can also happen from definite to indefinite array types.
+
+## Inline Assembly
+
+It is possible to write inline assembly in Impala by using the **asm** statement.
+Consider the following example in LLVM-flavored x86 assembly:
+
+```
+fn mov_and_add(a: int) -> int {
+    let mut b: int;
+    asm ("movl $1, %eax\n\t"    /* assembly */
+        "movl %eax, $0\n\t"     /* template */
+        "addl $$4, $0\n\t"
+        : "=r"(b)               /* outputs */
+        : "r"(a)                /* inputs */
+        : "{eax}"               /* clobbers */
+        //: options here, e.g. "volatile", "alignstack"
+        );
+    // b == a + 4
+    b
+}
+```
+
+In the assembly template **$i** is substituted by the i-th output or input operand, counting first the outputs and then the inputs.
+**%eax** references the **eax** register in x86 and **$$4** emits 4 as a constant.
+The strings in the assembly statement get passed through to the backend so the syntax used is either that of [LLVM](http://llvm.org/docs/LangRef.html#inline-assembler-expressions) or [GCC](https://gcc.gnu.org/onlinedocs/gcc/Extended-Asm.html), depending on which backend is used.
+The most important difference is that in GCC-syntax **%i** references the i-th operand, **%%reg** references a certain register and **$c** emits the constant c.
+
+The inputs and outputs are comma-separated lists of **"constraint"(expression)**.
+The expressions must have primitive-, pointer- or SIMD-type and output expressions must be lvalues.
+See the LLVM and GCC documentation for an explanation of the constraints.
+
+The clobber list declares registers not mentioned as inputs or outputs that are modified in the assembly code, **{memory}** is also possible.
+
+Additionaly the options **volatile**, **alignstack** and **intel** are possible, the latter two only if the LLVM backend is used.
+They should be used if the assembly code has sideeffects, if the function containing it should align its stack or if the assembly code uses the Intel dialect for x86 instead of the default AT&T dialect respectively.
+Note that in the AT&T dialect source and target of an instruction are switched compared to the Intel dialect, i.e. the target is the last operand.
+
+The order of the constituents of the **asm** statement may not be changed and if one of them is missing but there are others present after it, the respective colons must be there, e.g.
+
+``` asm("mov $0, [$1]": "=r"(b): "r"(a) :: "intel"); ```
+
