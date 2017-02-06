@@ -331,7 +331,7 @@ Converting from floating point to integer truncates the value. Conversions can a
 It is possible to write inline assembly in Impala by using the **asm** statement.
 Consider the following example in LLVM-flavored x86 assembly:
 
-```
+```rust
 fn mov_and_add(a: int) -> int {
     let mut b: int;
     asm ("movl $1, %eax\n\t"    /* assembly */
