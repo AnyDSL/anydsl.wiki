@@ -186,7 +186,7 @@ fn apply_function(f: fn(int) -> int, i: int) -> int {
 
 > Impala also uses CPS (continuation-passing style) internally, and the previous example is actually syntactic sugar for:
 > ```rust
-> fn safe_division(i: int, j: int, return: fn(int)) {
+> fn safe_division(i: int, j: int, return: fn(int) -> !) -> ! {
 >     if j == 0 {
 >         return(0)
 >     }
