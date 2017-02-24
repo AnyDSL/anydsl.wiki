@@ -172,21 +172,21 @@ Since Impala has functional features, it is possible to pass functions around, a
 
 ```rust
 fn safe_division2(i: int, j: int) -> int {
-    let f = safe_division; // type of f is inferred: fn (int, int) -> int
-    let g: fn (int, int) -> int = safe_division2; // explicit type annotation
+    let f = safe_division; // type of f is inferred: fn(int, int) -> int
+    let g: fn(int, int) -> int = safe_division2; // explicit type annotation
     f(i, j)
 }
 ```
 
 ```rust
-fn apply_function(f: fn (int) -> int, i: int) -> int {
+fn apply_function(f: fn(int) -> int, i: int) -> int {
     f(i)
 }
 ```
 
 > Impala also uses CPS (continuation-passing style) internally, and the previous example is actually syntactic sugar for:
 > ```rust
-> fn safe_division(i: int, j: int, return: fn (int)) {
+> fn safe_division(i: int, j: int, return: fn(int)) {
 >     if j == 0 {
 >         return(0)
 >     }
@@ -244,7 +244,7 @@ fn main() -> () {
     // variables have to be declared mutable if you want to take their address
     let mut x = 5; 
     let p0 = &x;
-    let mut p1 = &x;
+    let p1 = &mut x;
 
     // p0 has only read access to the variable pointed
     let y = *p0;
@@ -259,7 +259,7 @@ fn alloc_test() -> () {
     // x is of type mut ~int
     let mut x = ~5;                                         
     // y is of type mut ~Vector
-    let mut y = ~Vector { x : 0.0f, y : 0.0f, z : 1.0f };   
+    let y = ~Vector { x : 0.0f, y : 0.0f, z : 1.0f };   
     x = ~3;
     y.x = 1.0f;
 }
@@ -296,7 +296,7 @@ fn log(a: int) -> int {
 Impala provides syntactic sugar for the **for** protocol. This allows to define custom iterating functions that can be used with the **for** construct: a user-defined iterating function which takes as last parameter the body of the for loop, can be expressed using the **for** construct. See this example:
 
 ```rust
-fn range(mut a: int, b: int, body: fn (int) -> ()) -> () {
+fn range(mut a: int, b: int, body: fn(int) -> ()) -> () {
     while a < b {
         body(a);
         a += 1;
@@ -304,7 +304,7 @@ fn range(mut a: int, b: int, body: fn (int) -> ()) -> () {
 }
 
 fn sum() -> int {
-    let mut s = 0
+    let mut s = 0;
     // this is syntactic sugar for:
     // range(0, 128, |i| {
     //     s += s * 2 + 1;
