@@ -139,7 +139,7 @@ fn add_two(i: int) -> int {
 }
 ```
 
-Impala is a language based on expressions, hence the last expression of a block is the return value of that block. In the previous example, the function "add_two" returns "i + 2".
+In Impala, the last expression of a block is the return value of that block. In the previous example, the function "add_two" returns "i + 2".
 
 Anonymous functions (closures) can be declared with the **||** symbol. The arguments with their respective types must be mentioned between the **|**, and an arrow with the return type must follow.
 
@@ -242,7 +242,7 @@ Impala also features pointers that can be used to interface Impala code with C/C
 ```rust
 fn main() -> () {
     // variables have to be declared mutable if you want to take their address
-    let mut x = 5; 
+    let mut x = 5;
     let p0 = &x;
     let p1 = &mut x;
 
@@ -257,7 +257,7 @@ Memory allocation is controlled by the **~** operator, which allocates one eleme
 ```rust
 fn alloc_test() -> () {
     // x is of type mut ~int
-    let mut x = ~5;                                         
+    let mut x = ~5;
     // y is of type mut ~Vector
     let y = ~Vector { x : 0.0f, y : 0.0f, z : 1.0f };   
     x = ~3;
