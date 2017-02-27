@@ -4,7 +4,7 @@
 
 - [Lexical Elements](#lexical-elements)
 - [Identifiers](#identifiers)
-- [Keywords](#keywords)
+  - [Keywords](#keywords)
 - [Punctators](#punctators)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->

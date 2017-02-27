@@ -16,11 +16,11 @@
 for param_list in f(args) block_expr
 ```
 
-Note that in contrast to most imperative language like C/C++ or Java, a [[For]]-construct is not a statement but an expression and, thus, yields a value.
+Note that in contrast to most imperative language like C/C++ or Java, a ```for```-construct is not a statement but an expression and, thus, yields a value.
 
 ## Typing
 
-A [[For]]-expression is syntactic sugar for:
+A ```for```-expression is syntactic sugar for:
 ```rust```
 f(args, |param_list, break: fn(B)| -> ! block_expr
 ```

@@ -18,16 +18,16 @@
 while_expr ::= while expr_c block_expr
 ```
 
-Note that in contrast to most imperative language like C/C++ or Java, a [[While]]-construct is not a statement but an expression and, thus, yields a value.
+Note that in contrast to most imperative language like C/C++ or Java, a ```while```-construct is not a statement but an expression and, thus, yields a value.
 
 ## Typing
 
-The condition ```expr_c``` of an [[While]]-expression must be of type ```bool```.
+The condition ```expr_c``` of an ```while```-expression must be of type ```bool```.
 The body ```block_expr``` must be of type unit ```()``` or of type ```<no-return>```.
 
 ## Semantics
 
-If ```expr_c``` evaluates to ```true```, the body expression ```block_expr``` evaluates and the [[While]]-expression is evalulated again.
+If ```expr_c``` evaluates to ```true```, the body expression ```block_expr``` evaluates and the ```while```-expression is evalulated again.
 Additionally, impala implicitly declares two continuations which are usable inside ```block_expr```:
 
 1. ```continue``` of type ```fn()```. 

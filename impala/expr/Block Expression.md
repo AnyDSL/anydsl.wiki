@@ -19,20 +19,20 @@ block_expr ::=  { statement* [ expr ] }
              | @{ statement* [ expr ] }
              | ${ statement* [ expr ] }
 ```
-A [[Block]]-expression consists of a zero or more statements enclosed with a pair of braces.
-Optionally, a [[Block]]-expression may end with an [[Expression]].
-Additionally, a [[Block]]-expression may start with ```@``` or ```$```.
+A block expression consists of a zero or more statements enclosed with a pair of braces.
+Optionally, a block expression may end with an [[Expression|Expressions]].
+Additionally, a block expression may start with ```@``` or ```$```.
 
 ## Typing
 
-The type of a [[Block]]-expression is the type of ```expr```.
+The type of a block expression is the type of ```expr```.
 If ```expr``` is elidid the type is unit: ```()```.
 
 ## Semantics
 
 First, all statements consecutively evaluate.
 Then, the closing ```expr``` (if present) evaluates.
-This is the evaluation of the whole [[Block]]-expression.
+This is the evaluation of the whole block expression.
 If ```expr``` is elided, unit ```()``` is yielded.
 
 ## Examples
