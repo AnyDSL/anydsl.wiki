@@ -33,8 +33,9 @@ i8 i16 i32 i64
 u8 u16 u32 u64
 f16 f32 f64
 ```
-Furthermore, ```return``, ```continue``` and ```break``` play a special role although they are technically not keywords.
-See [[While]], [[If]], [[For]], [[Function]].
+Furthermore, ```return```, ```continue``` and ```break``` play a special role although they are technically not keywords.
+
+See [[Function Item]], [[While Expression]], [[If Expression]], [[For Expression ]], [[Function Expression]].
 
 # Punctators
 
