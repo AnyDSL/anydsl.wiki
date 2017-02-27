@@ -18,6 +18,7 @@
     * [[Item]]
     * [[Let]]
 * [[Expressions]]
+    * [[Block]]
     * [[Char]]
     * [[For]]
     * [[Function]]
