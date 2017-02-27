@@ -23,7 +23,7 @@ Note that in contrast to most imperative language like C/C++ or Java, a [[While]
 ## Typing
 
 The condition ```expr_c``` of an [[While]]-expression must be of type ```bool```.
-The body ```block_expr``` of type unit ```()``` or of type ```<no-return>```.
+The body ```block_expr``` must be of type unit ```()``` or of type ```<no-return>```.
 
 ## Semantics
 
