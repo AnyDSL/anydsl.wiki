@@ -18,7 +18,7 @@
 if e_c { e_then } [else { e_else} ]
 ```
 
-Note that in contrast to most imperative language like C/C++ or Java, ```if` is an expression and not a statemnt.
+Note that in contrast to most imperative language like C/C++ or Java, ```if``` is an expression and not a statemnt.
 The ```else``` clause is optional.
 
 ## Typing
