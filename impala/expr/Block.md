@@ -5,7 +5,8 @@
 - [Block Expression](#block-expression)
   - [Syntax](#syntax)
   - [Typing](#typing)
-  - [Evaluation](#evaluation)
+  - [Semantics](#semantics)
+  - [Examples](#examples)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
