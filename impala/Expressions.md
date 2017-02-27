@@ -11,3 +11,15 @@
 Impala is an expression-oriented language.
 This means, that [[If]], [[While]] and [[For]] constructs are not [[Statements]] but [[Expressions]] that yield values.
 It is perfectly fine and even encouraged to nest expressions.
+
+## Syntax
+
+```Rust
+expr ::= array_expr
+       | block_expr
+       | fn_expr
+       | for_expr
+       | if_expr
+       | tuple_expr
+       | while_expr
+```
