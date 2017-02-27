@@ -8,6 +8,9 @@
 **[Impala](https://github.com/AnyDSL/impala)**
 
 * [[Tutorial]]
+* [[If]]
+* [[For]]
+* [[While]]
 
 **[Thorin](https://github.com/AnyDSL/thorin)**
 
