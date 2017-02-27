@@ -39,6 +39,7 @@ See [[Function Item]], [[While Expression]], [[If Expression]], [[For Expression
 
 # Punctators
 
+This tokens have a special meaning depending on the context they occur in:
 ```rust
 [ ] ( ) { } . ->
 ++ -- & * + - ~ !
