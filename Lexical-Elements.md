@@ -21,7 +21,7 @@ digit      ::= [0-9]
 
 ## Keywords
 
-Some identifiers are reserved *keywords* which have a special meaning in an impala program.
+Some identifiers are reserved *keywords* which have a special meaning in an Impala program.
 
 ```rust
 one of:
