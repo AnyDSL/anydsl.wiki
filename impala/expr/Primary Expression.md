@@ -1,3 +1,15 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Contents**
+
+- [Primary Expression](#primary-expression)
+  - [Syntax](#syntax)
+  - [Typing](#typing)
+  - [Semantcis](#semantcis)
+  - [Example](#example)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 # Primary Expression
 
 ## Syntax

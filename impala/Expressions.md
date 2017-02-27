@@ -4,6 +4,7 @@
 
 - [Expressions](#expressions)
   - [Syntax](#syntax)
+  - [Precedence](#precedence)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
