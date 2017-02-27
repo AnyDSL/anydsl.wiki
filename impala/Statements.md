@@ -10,3 +10,12 @@
 
 Impala only supports a few statements.
 Most constructs are [[Expressions]].
+
+## Syntax
+
+```rust
+stmnt ::== asm_stmt
+         | expr_stmt
+         | item_stmt
+         | let_stmt
+```

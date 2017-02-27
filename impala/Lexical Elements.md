@@ -27,6 +27,7 @@ Some identifiers are reserved *keywords* which have a special meaning in an impa
 one of:
 
 as else enum extern fn for if impl in let mut static struct trait type while with
+true false
 bool int uint float double
 i8 i16 i32 i64
 u8 u16 u32 u64
