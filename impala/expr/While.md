@@ -28,7 +28,7 @@ The body ```block_expr``` must be of type unit ```()``` or of type ```<no-return
 ## Semantics
 
 If ```expr_c``` evaluates to ```true```, the body expression ```block_expr``` evaluates and the [[While]]-expression is evalulated again.
-Additionally, impala implicitly declares two continuation which are usable inside ```block_expr```:
+Additionally, impala implicitly declares two continuations which are usable inside ```block_expr```:
 
 1. ```continue``` of type ```fn()```. 
    Invoking this continuation jumps to the next iteration of this loop.
