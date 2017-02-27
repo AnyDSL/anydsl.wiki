@@ -2,7 +2,7 @@
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
 **Contents**
 
-- [If Expression](#if-expression)
+- [While Expression](#while-expression)
   - [Syntax](#syntax)
   - [Typing](#typing)
   - [Semantics](#semantics)
