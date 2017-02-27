@@ -24,3 +24,9 @@ expr ::= array_expr
        | tuple_expr
        | while_expr
 ```
+
+## Precedence
+
+Nesting of expressions disambiguated by according to this table:
+
+TODO

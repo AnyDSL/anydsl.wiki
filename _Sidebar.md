@@ -19,14 +19,30 @@
     * [[Item Statement]]
     * [[Let Statement]]
 * [[Expressions]]
-    * [[Block Expression]]
-    * [[Char Expression]]
-    * [[For Expression]]
-    * [[Function Expression]]
-    * [[If Expression]]
-    * [[Literal Expression]]
-    * [[Path Expression]]
-    * [[While Expression]]
+    * [[Primary Expression]]
+    * Control-Related Expressions
+        * [[Block Expression]]
+        * [[For Expression]]
+        * [[If Expression]]
+        * [[While Expression]]
+        * [[With Expression]]
+    * Constructors
+        * [[Definite Array Expression]]
+        * [[Function Expression]]
+        * [[Indefinite Array Expression]]
+        * [[Repeated Definite Array Expression]]
+        * [[SIMD Expression]]
+        * [[Struct Expression]]
+        * [[Tuple Expression]]
+    * Operators
+        * [[Infix Expression]]
+        * [[Postfix Expression]]
+        * [[Prefix Expression]]
+    * Misc
+        * [[Cast Expression]]
+        * [[Field Expression]]
+        * [[Map Expression]]
+        * [[Type Application Expression]]
 
 **[Thorin](https://github.com/AnyDSL/thorin)**
 
