@@ -39,14 +39,12 @@ This means, that ```block_expr_then``` or ```block_expr_else```, respectively, a
 
  ```rust
 fn main(x: i32) -> i32 {
-    if x == 0 {
+    let y = if x == 0 { 23 } else { 42 };
+
+    if y == 23 {
         1
     } else {
         0
     }
 }
-```
-
-```rust
-let x = if sth == 0 { 23 } else { 42 };
 ```
