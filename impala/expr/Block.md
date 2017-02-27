@@ -27,9 +27,11 @@ Additionally, a [[Block]]-expression may start with ```@``` or ```$```.
 The type of a [[Block]]-expression is the type of ```expr```.
 If ```expr``` is elidid the type is unit: ```()```.
 
-## Evaluation
+## Semantics
 
-First, all statments consecutively evaluate.
+First, all statements consecutively evaluate.
 Then, the closing ```expr``` (if present) evaluates.
 This is the evaluation of the whole [[Block]]-expression.
-If ```expr``` is elidid, is unit ```()``` is yielded.
+If ```expr``` is elided, unit ```()``` is yielded.
+
+## Examples
