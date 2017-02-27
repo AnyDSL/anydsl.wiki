@@ -32,7 +32,7 @@ Additionally, impala implicitly declares two continuation which are usable insid
 
 1. ```continue``` of type ```fn()```. 
    Invoking this continuation jumps to the next iteration of this loop.
-2. ```break``` of type ```fn()```
+2. ```break``` of type ```fn()```.
    Invoking this continuation jumps to the pointer *after* the loop.
 
 These continuations are first-class citizens and can be passed to other functions.
