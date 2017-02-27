@@ -8,9 +8,19 @@
 **[Impala](https://github.com/AnyDSL/impala)**
 
 * [[Tutorial]]
-* [[If]]
-* [[For]]
-* [[While]]
+* [[Expressions]]
+** [[Char]]
+** [[For]]
+** [[Function]]
+** [[If]]
+** [[Literal]]
+** [[Path]]
+** [[While]]
+* [[Statements]]
+** [[Expression]]
+** [[Inline Assembly]]
+** [[Item]]
+** [[Let]]
 
 **[Thorin](https://github.com/AnyDSL/thorin)**
 
