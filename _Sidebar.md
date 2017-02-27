@@ -8,6 +8,15 @@
 **[Impala](https://github.com/AnyDSL/impala)**
 
 * [[Tutorial]]
+* [[Items]]
+    * [[Function]]
+    * [[Static]]
+    * [[Struct]]
+* [[Statements]]
+    * [[Expression]]
+    * [[Inline Assembly]]
+    * [[Item]]
+    * [[Let]]
 * [[Expressions]]
     * [[Char]]
     * [[For]]
@@ -16,11 +25,6 @@
     * [[Literal]]
     * [[Path]]
     * [[While]]
-* [[Statements]]
-    * [[Expression]]
-    * [[Inline Assembly]]
-    * [[Item]]
-    * [[Let]]
 
 **[Thorin](https://github.com/AnyDSL/thorin)**
 
