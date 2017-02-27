@@ -15,7 +15,7 @@
 ## Syntax
 
 ```Rust
-if_expr ::= if expr_c block_expr_t [else block_expr_f ]
+if_expr ::= if expr_c block_expr_t [else block_expr_f]
 ```
 
 Note that in contrast to most imperative language like C/C++ or Java, ```if``` is an expression and not a statement.
