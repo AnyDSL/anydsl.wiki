@@ -34,7 +34,7 @@ The ```expr``` or ```stmnt_like_expr``` may have any type except ```<no-return>`
 
 ## Semantics
 
-```expr`` evaluates, its yieled value is discarded.
+```expr``` evaluates, its yieled value is discarded.
 An expression statement is usually used in order to evaluate side-effects.
 A warning is generated otherwise
 
@@ -42,6 +42,6 @@ A warning is generated otherwise
 
 ```rust
 23;
-if true { true } else { false }
 f();
+if true { true } else { false } // no semicolon needed for a stmt_like_expr
 ```
