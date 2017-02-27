@@ -35,3 +35,7 @@ This is the evaluation of the whole [[Block]]-expression.
 If ```expr``` is elided, unit ```()``` is yielded.
 
 ## Examples
+
+```rust
+TODO
+```
