@@ -10,7 +10,7 @@
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
-# If Expression
+# While Expression
 
 ## Syntax
 
@@ -18,21 +18,23 @@
 while_expr ::= while expr_c block_expr
 ```
 
-Note that in contrast to most imperative language like C/C++ or Java, ```while``` is an expression and not a statemnt.
+Note that in contrast to most imperative language like C/C++ or Java, a [[While]]-construct is not a statement but an expression and, thus, yields a value.
 
 ## Typing
 
-The condition ```e_c``` of an ```while``` expression must be of type ```bool```.
-Both ```e_then``` and ```e_else``` must be of the same type or evaluate to ```<no-return>```.
-If the optional ```else```-clause is elided, its type is unit: ```()```.
+The condition ```expr_c``` of an [[While]]-expression must be of type ```bool```.
+The body ```block_expr``` of type unit ```()``` or of type ```<no-return>```.
 
 ## Semantics
 
-If ```e_c``` evaluates to ```true```, the whole expression evaluates to ```e_then```.
-Otherwise, it evaluates to ```e_else```.
-Note that this expression is lazy.
-This means, that ```e_then``` or ```e_else```, respectively, are evaluated after the whole ```if```-expression has been evaluated.
+If ```expr_c``` evaluates to ```true```, the body expression ```block_expr``` evaluates and the [[While]]-expression is evalulated again.
+Additionally, impala declares two continuation which are usable inside ```block_expr```:
+1. ```continue``` of type ```fn()```
+2. ```break``` of type ```fn()```
 
 ## Examples
 
- 
+```rust
+TODO
+
+```
