@@ -8,6 +8,11 @@
 **[Impala](https://github.com/AnyDSL/impala)**
 
 * [[Tutorial]]
+* [[Lexical Elements]]
+    * [[Identifers and Keywords]]
+    * [[Constants]]
+    * [[Punctators]]
+    * [[Comments]]
 * [[Items]]
     * [[Function]]
     * [[Static]]
