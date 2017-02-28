@@ -12,10 +12,13 @@
 # Syntax
 
 ```
-indefinite_array_expr ::= '[' literal ':' type ']'
+indefinite_array_expr ::= '[' expr ':' type ']'
 ```
 
 # Typing
+
+```expr``` must be of integer type.
+The expression has type ```[type]```.
 
 # Semantics
 
