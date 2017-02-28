@@ -68,7 +68,7 @@ fn sum_range(mut b: i32, e: i32, body: fn(i32) -> i32) -> i32 {
 
 fn main(x: i32) -> () {
     for i in range(0, 3) {
-        print_int(i); // 0, 1, 2
+        print_int(i); // 0 1 2
     }
 
     let mut step = 1;
@@ -77,10 +77,10 @@ fn main(x: i32) -> () {
             step++;
             continue(1)
         }
-        print_int(i); 
+        print_int(i); // 0 1 4 8 13
         step++
     };
-    print_int(sum); 
+    print_int(sum); // 29
 }
 
 ```
