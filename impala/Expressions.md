@@ -44,10 +44,9 @@ Operator | Description | Associativity
 `++` `--` <br/>
 `()` <br/>
 `[]` <br/>
-`.`  | 
-[[Postfix Expression]] <br/>
+`.`  | [[Postfix Expression]] <br/>
 [[Map Expression]] <br/>
 [[Type Application Expression]] <br/>
-[[Field Expression]] <br/>
-left-to-right
+[[Field Expression]] | left-to-right
+asdf | asdf | asdf
 
