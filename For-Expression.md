@@ -41,13 +41,13 @@ TODO
 # Examples
 
 ```rust
-fn range(mut b: int, e: int, body(int) -> ()) -> () {
+fn range(mut b: i32, e: i32, body(i32) -> ()) -> () {
     while b < e {
         body(b++)
     }
 }
 
-fn main(x: int) -> () {
+fn main(x: i32) -> () {
     for i in range(23, 42) {
         println(i);
     }
