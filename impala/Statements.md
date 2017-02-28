@@ -8,6 +8,7 @@
 
 Impala only supports a few statements.
 Most constructs are [[Expressions]].
+Use a [[Block Expression]] in order to group a list of statements.
 
 # Syntax
 
