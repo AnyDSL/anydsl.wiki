@@ -5,7 +5,7 @@
 - [Primary Expression](#primary-expression)
   - [Syntax](#syntax)
   - [Typing](#typing)
-  - [Semantcis](#semantcis)
+  - [Semantics](#semantics)
   - [Example](#example)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->

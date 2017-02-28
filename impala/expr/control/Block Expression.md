@@ -15,9 +15,9 @@
 ## Syntax
 
 ```rust
-block_expr ::=  { statement* [ expr ] }
-             | @{ statement* [ expr ] }
-             | ${ statement* [ expr ] }
+block_expr ::=  '{' statement* [ expr ] '}'
+             | '@{' statement* [ expr ] '}'
+             | '${' statement* [ expr ] '}'
 ```
 A block expression consists of a zero or more statements enclosed with a pair of braces.
 Optionally, a block expression may end with an [[Expression|Expressions]].

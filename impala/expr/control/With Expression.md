@@ -13,7 +13,7 @@
 ## Syntax
 
 ```Rust
-with param_list in f(args) block_expr
+with param_list in f '(' args ')' block_expr
 ```
 
 Note that in contrast to most imperative language like C/C++ or Java, a ```with```-construct is not a statement but an expression and, thus, yields a value.
