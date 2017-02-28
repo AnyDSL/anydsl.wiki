@@ -22,6 +22,7 @@ A ```for```-expression is syntactic sugar for:
 f(args, |param_list, break: fn(B)| -> ! block_expr)
 ```
 
+We call ```f``` the [generator](https://en.wikipedia.org/wiki/Generator_(computer_programming)).
 Impala implicitly declares two continuations which are usable inside ```block_expr```:
 
 1. ```continue``` of type ```fn(C) -> !```. 
@@ -39,4 +40,10 @@ TODO
 
 # Examples
 
- 
+```rust
+fn range(mut b: int, e: int, body(int) -> ()) -> () {
+    while b < e {
+        body(b++)
+    }
+}
+```
