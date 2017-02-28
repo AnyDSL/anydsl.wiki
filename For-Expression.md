@@ -46,4 +46,10 @@ fn range(mut b: int, e: int, body(int) -> ()) -> () {
         body(b++)
     }
 }
+
+fn main(x: int) -> () {
+    for i in range(23, 42) {
+        println(i);
+    }
+}
 ```
