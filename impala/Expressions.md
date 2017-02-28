@@ -42,5 +42,5 @@ Nesting of expressions disambiguated by according to this table:
 Operator | Description | Associativity 
 ---------|-------------|--------------
 `++` `--` <br/> `()` <br/> `[]` <br/> `.` | [[Postfix Expression]] (increment/decrement) <br/> [[Map Expression]] <br/> [[Type Application Expression]] <br/> [[Field Expression]] | left-to-right
-`++` `--` <br/> `+` `-` <br/> `!` <br/> `~` `*` `&` `&mut` | [[Prefix Expression]] (increment/decrement) <br/> [[Prefix Expression]] (unary plus/minus) <br/> [[Prefix Expression]] (logical/bitwise NOT) <br/> [[Prefix Expression]] (alloc/dereference/address of/mutable address of) | right-to-left
+`++` `--` <br/> `+` `-` <br/> `!` <br/> `~` <br/> `*` <br/> `&` `&mut` | [[Prefix Expression]] (increment/decrement) <br/> [[Prefix Expression]] (unary plus/minus) <br/> [[Prefix Expression]] (logical/bitwise NOT) <br/> [[Prefix Expression]] (alloc) <br/> [[Prefix Expression]] (dereference) <br/> [[Prefix Expression]] (address-of/mutable address-of) | right-to-left
 
