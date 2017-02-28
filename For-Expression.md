@@ -22,22 +22,23 @@ Note that in contrast to most imperative language like C/C++ or Java, a ```for``
 
 A ```for```-expression is syntactic sugar for:
 ```rust```
-f(args, |param_list, break: fn(B)| -> ! block_expr
+f(args, |param_list, break: fn(B)| -> ! block_expr)
 ```
 
-Additionally, impala implicitly declares two continuations which are usable inside ```block_expr```:
+Impala implicitly declares two continuations which are usable inside ```block_expr```:
 
-1. ```continue``` of type ```fn(C)```. 
-   Invoking this continuation jumps to the next iteration of this loop.
-2. ```break``` of type ```fn()```.
-   Invoking this continuation jumps to the pointer *after* the loop.
+1. ```continue``` of type ```fn(C) -> !```. 
+   Invoking this continuation re-enters the generator. 
+   The ```param_list``` must have type ```C```.
+2. ```break``` of type ```fn(B) -> !```.
+   Invoking this continuation returns from the generator yielding something of type ```B```.
+
+Since ```block_expr``` also calls the generator again, its type must be ```C```.
+The type of the whole ```for``` expression is ```B```.
 
 ## Semantics
 
-For ```e_c``` evaluates to ```true```, the whole expression evaluates to ```e_then```.
-Otherwise, it evaluates to ```e_else```.
-Note that this expression is lazy.
-This means, that ```e_then``` or ```e_else```, respectively, are evaluated after the whole ```if```-expression has been evaluated.
+TODO
 
 ## Examples
 
