@@ -12,13 +12,16 @@
 # Syntax
 
 ```
-definite_array_expr ::= '[' (expr,)* ']'
-                      | '[' expr';' literal ']'
+definite_array_expr ::= '[' (expr ',')* ']'
+                      | '[' expr ',' '..' literal ']'
 ```
 
-The last comma is optional.
+The last comma in the first case is optinal.
 
 # Typing
+
+1. The expression ```[e_1, ..., e_n]``` has type ```[T * n]``` if all ```e_i``` are of type ```T```.
+2. The expression ```[e, .. n]``` has type ```[T * n]``` if all ```e_i``` are of type ```T```. ```n``` must be a constant.
 
 # Semantics
 
