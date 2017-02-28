@@ -24,6 +24,6 @@ primary_expr ::= literal
 
 ## Typing
 
-## Semantcis
+## Semantics
 
 ## Example
