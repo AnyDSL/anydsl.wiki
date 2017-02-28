@@ -15,7 +15,7 @@
 ## Syntax
 
 ```rust
-struct_expr ::= identifier { (identifier: expr,)* }
+struct_expr ::= identifier '{' (identifier ':' expr ',')* '}'
 ```
 
 The last comma is optional.

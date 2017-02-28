@@ -15,8 +15,8 @@
 ## Syntax
 
 ```rust
-definite_array_expr ::= [ (expr,)* ]
-                      | [ expr; literal ]
+definite_array_expr ::= '[' (expr,)* ']'
+                      | '[' expr';' literal ']'
 ```
 
 The last comma is optional.
