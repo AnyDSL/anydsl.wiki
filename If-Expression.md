@@ -20,7 +20,7 @@ The ```else``` clause is optional.
 
 # Typing
 
-The condition ```expr_c``` of an [[If]]-expression must be of type ```bool```.
+The condition ```expr_c``` of an ```if```-expression must be of type ```bool```.
 Both ```block_expr_then``` and ```block_expr_else``` must be of the same type or of type ```<no-return>```.
 If the optional ```else```-clause is elided, its type is unit: ```()```.
 
@@ -29,8 +29,8 @@ If the optional ```else```-clause is elided, its type is unit: ```()```.
 If ```expr_c``` evaluates to ```true```, the whole expression evaluates to ```block_expr_then```.
 Otherwise, it evaluates to ```block_expr_else```.
 
-Note that an [[If]]-expression is lazy.
-This means, that ```block_expr_then``` or ```block_expr_else```, respectively, are evaluated after the whole [[If]]-expression has been evaluated.
+Note that an ```if```-expression is lazy.
+This means, that ```block_expr_then``` or ```block_expr_else```, respectively, are evaluated after the whole ```if```-expression has been evaluated.
 
 # Examples
 
