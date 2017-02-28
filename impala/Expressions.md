@@ -47,3 +47,9 @@ Operator | Description | Associativity
 `+` `-` | [[Infix Expression]] (addition/subtraction) | left-to-right
 `<<` `>>` | [[Infix Expression]] (bitwise left/right shift) | left-to-right
 `<` `<=` `>` `>=` | [[Infix Expression]] (less/less equal/greater/greater equal) | left-to-right
+`==` `!=` | [[Infix Expression]] (equal/not equal) | left-to-right
+ `&` | [[Infix Expression]] (bitwise AND) | left-to-right
+ `^` | [[Infix Expression]] (bitwise XOR) | left-to-right
+ `|` | [[Infix Expression]] (bitwise  OR) | left-to-right
+`&&` | [[Infix Expression]] (logical AND) | left-to-right
+`||` | [[Infix Expression]] (logical  OR) | left-to-right
