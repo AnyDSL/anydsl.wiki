@@ -30,7 +30,6 @@
         * [[Definite Array Expression]]
         * [[Function Expression]]
         * [[Indefinite Array Expression]]
-        * [[Repeated Definite Array Expression]]
         * [[SIMD Expression]]
         * [[Struct Expression]]
         * [[Tuple Expression]]
