@@ -14,17 +14,37 @@ It is perfectly fine and even encouraged to nest expressions.
 # Syntax
 
 ```
-expr ::= array_expr
+expr ::= primary_expr
        | block_expr
-       | fn_expr
        | for_expr
        | if_expr
-       | tuple_expr
        | while_expr
+       | with_expr
+       | definite_array_expr
+       | function_expr
+       | indefinite_array_expr
+       | simd_expr
+       | struct_expr
+       | tuple_expr
+       | infix_expr
+       | postfix_expr
+       | prefix_expr
+       | cast_expr
+       | field_expr
+       | map_expr
+       | type_application_expr
 ```
 
 # Precedence
 
 Nesting of expressions disambiguated by according to this table:
 
-TODO
+Operator | Description | Associativity 
+---------|-------------|--------------
+`++` `--` | [[Postfix Expression]] | left-to-right
+`()` | [[Map Expression]] | left-to-right
+`[]` | [[Type Application Expression]] |
+`.`  | [[Field Expression]] |
+-
+asdf | asdf | asdf
+
