@@ -43,4 +43,7 @@ Operator | Description | Associativity
 ---------|-------------|--------------
 `++` `--` <br/> `()` <br/> `[]` <br/> `.` | [[Postfix Expression]] (increment/decrement) <br/> [[Map Expression]] <br/> [[Type Application Expression]] <br/> [[Field Expression]] | left-to-right
 `++` `--` <br/> `+` `-` <br/> `!` <br/> `~` <br/> `*` <br/> `&` `&mut` | [[Prefix Expression]] (increment/decrement) <br/> [[Prefix Expression]] (unary plus/minus) <br/> [[Prefix Expression]] (logical/bitwise NOT) <br/> [[Prefix Expression]] (alloc) <br/> [[Prefix Expression]] (dereference) <br/> [[Prefix Expression]] (address-of/mutable address-of) | right-to-left
-
+`*` `/` `%` | [[Infix Expression]] (multiplication/division/remainder) | left-to-right
+`+` `-` | [[Infix Expression]] (addition/subtraction) | left-to-right
+`<<` `>>` | [[Infix Expression]] (bitwise left/right shift) | left-to-right
+`<` `<=` `>` `>=` | [[Infix Expression]] (relational less/less equal/greater/greater equal) | left-to-right
