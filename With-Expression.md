@@ -33,7 +33,7 @@ Aditionally, Impala implicitly declares the following continuation which is usab
 
    Invoking this continuation returns from the current [[Function Expression]] with a value of type ```B```.
 
-Since ```block_expr``` also calls exits the current [[Function Expression]],  its type must be ```B```, too.
+Since ```block_expr``` also exits the current [[Function Expression]],  its type must be ```B```, too.
 The type of the whole ```with``` expression is ```R```---whatever is yielded by invoking ```f```.
 
 # Semantics
