@@ -31,9 +31,9 @@ The ```expr``` or ```stmnt_like_expr``` may have any type except ```<no-return>`
 
 # Semantics
 
-```expr``` evaluates, its yieled value is discarded.
+The expression evaluates while its computed value is discarded.
 An expression statement is usually used in order to evaluate side-effects.
-A warning is generated otherwise
+Impala emits a warning if an expression does not have a side-effect.
 
 # Example
 
