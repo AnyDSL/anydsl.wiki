@@ -12,7 +12,8 @@
 # Syntax
 
 ```
-fn_expr ::=
+fn_expr ::= '|' param_list '|' expr
+          | '||' expr
 ```
 
 # Typing
