@@ -59,6 +59,7 @@ fn main(mut x: int) -> () {
                 outer_break()
             }
         }
+        ++x
     }
 
 ```
