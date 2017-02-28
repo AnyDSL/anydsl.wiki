@@ -10,19 +10,17 @@
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
-# Cast Expression
-
-## Syntax
+# Syntax
 
 ```rust
 cast_expr ::=
 ```
 
-## Typing
+# Typing
 
-## Semantics
+# Semantics
 
-## Examples
+# Examples
 
 ```rust
 TODO

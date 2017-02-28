@@ -10,19 +10,17 @@
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
-# Map Expression
-
-## Syntax
+# Syntax
 
 ```rust
 map expression
 ```
 
-## Typing
+# Typing
 
-## Semantics
+# Semantics
 
-## Examples
+# Examples
 
 ```rust
 ```

@@ -10,19 +10,17 @@
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
-# Type Application Expression
-
-## Syntax
+# Syntax
 
 ```rust
 type application expression
 ```
 
-## Typing
+# Typing
 
-## Semantics
+# Semantics
 
-## Examples
+# Examples
 
 ```rust
 ```
