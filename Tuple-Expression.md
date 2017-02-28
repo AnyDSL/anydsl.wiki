@@ -12,7 +12,7 @@
 # Syntax
 
 ```
-tuple expression
+tuple_expr ::= '(' (expr',')* ')'
 ```
 
 # Typing
