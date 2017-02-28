@@ -86,5 +86,4 @@ fn main(x: i32) -> () {
     };
     print_int(sum); // 29
 }
-
 ```

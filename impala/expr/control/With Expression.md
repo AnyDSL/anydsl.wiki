@@ -24,8 +24,8 @@ f(args, |param_list, break: fn(B)| -> ! block_expr
 
 Additionally, impala implicitly declares the following continuation which is usable inside ```block_expr```:
 
-* ```break``` of type ```fn()```.
-  Invoking this continuation jumps to the pointer *after* the loop.
+* ```break``` of type ```fn()```
+    Invoking this continuation jumps to the pointer *after* the loop.
 
 
 # Semantics
