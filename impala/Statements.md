@@ -7,12 +7,10 @@
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
-# Statements
-
 Impala only supports a few statements.
 Most constructs are [[Expressions]].
 
-## Syntax
+# Syntax
 
 ```rust
 stmnt ::== asm_stmt

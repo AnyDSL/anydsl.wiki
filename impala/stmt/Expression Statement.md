@@ -10,9 +10,7 @@
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
-# Expression Statement
-
-## Syntax
+# Syntax
 
 ```rust
 expr_stmnt     ::= expr;
@@ -28,17 +26,17 @@ stmt_like_expr ::= block_expr
 An expression statement is an expression followed by a semicolon.
 However, for some so-called *statement-like expressions* the semicolon can be elided.
 
-## Typing
+# Typing
 
 The ```expr``` or ```stmnt_like_expr``` may have any type except ```<no-return>```.
 
-## Semantics
+# Semantics
 
 ```expr``` evaluates, its yieled value is discarded.
 An expression statement is usually used in order to evaluate side-effects.
 A warning is generated otherwise
 
-## Example
+# Example
 
 ```rust
 23;
