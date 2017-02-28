@@ -10,9 +10,7 @@
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
-# Block Expression
-
-## Syntax
+# Syntax
 
 ```rust
 block_expr ::=  '{' statement* [ expr ] '}'
@@ -23,19 +21,19 @@ A block expression consists of a zero or more statements enclosed with a pair of
 Optionally, a block expression may end with an [[Expression|Expressions]].
 Additionally, a block expression may start with ```@``` or ```$```.
 
-## Typing
+# Typing
 
 The type of a block expression is the type of ```expr```.
 If ```expr``` is elidid the type is unit: ```()```.
 
-## Semantics
+# Semantics
 
 First, all statements consecutively evaluate.
 Then, the closing ```expr``` (if present) evaluates.
 This is the evaluation of the whole block expression.
 If ```expr``` is elided, unit ```()``` is yielded.
 
-## Examples
+# Examples
 
 ```rust
 TODO

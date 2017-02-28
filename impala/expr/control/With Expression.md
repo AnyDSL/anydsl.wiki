@@ -8,9 +8,7 @@
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
-# With Expression
-
-## Syntax
+# Syntax
 
 ```Rust
 'with' param_list in map_expr block_expr
@@ -18,7 +16,7 @@
 
 Note that in contrast to most imperative language like C/C++ or Java, a ```with```-construct is not a statement but an expression and, thus, yields a value.
 
-## Typing
+# Typing
 
 A ```with```-expression is syntactic sugar for:
 ```rust```
@@ -31,13 +29,13 @@ Additionally, impala implicitly declares the following continuation which is usa
   Invoking this continuation jumps to the pointer *after* the loop.
 
 
-## Semantics
+# Semantics
 
 TODO
 
 This expression is like a [[For Expression]]] without the creation of a ```continue``` continuation.
 
-## Examples
+# Examples
 
 ```rust
 ```

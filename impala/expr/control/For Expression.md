@@ -8,9 +8,7 @@
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
-# For Expression
-
-## Syntax
+# Syntax
 
 ```Rust
 'for' param_list in map_expr block_expr
@@ -18,7 +16,7 @@
 
 Note that in contrast to most imperative language like C/C++ or Java, a ```for```-construct is not a statement but an expression and, thus, yields a value.
 
-## Typing
+# Typing
 
 A ```for```-expression is syntactic sugar for:
 ```rust```
@@ -36,10 +34,10 @@ Impala implicitly declares two continuations which are usable inside ```block_ex
 Since ```block_expr``` also calls the generator again, its type must be ```C```.
 The type of the whole ```for``` expression is ```B```.
 
-## Semantics
+# Semantics
 
 TODO
 
-## Examples
+# Examples
 
  
