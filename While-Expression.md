@@ -43,7 +43,7 @@ fn main(mut x: int) -> () {
     }
 
     while x < 42 {
-        let outer_break = continue;
+        let outer_break = break;
         let outer_continue = continue;
         while x < 42 {
             if x == 1 {
@@ -55,7 +55,7 @@ fn main(mut x: int) -> () {
             if x == 3 {
                 break()
             }
-            if x == 1 {
+            if x == 4 {
                 outer_break()
             }
         }
