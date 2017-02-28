@@ -37,7 +37,7 @@ expr ::= primary_expr
 
 # Precedence
 
-Nesting of expressions disambiguated by according to this table:
+Nesting of expressions is disambiguated according to this table:
 
 Operator | Description | Associativity 
 ---------|-------------|--------------
