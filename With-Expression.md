@@ -30,6 +30,7 @@ fn(A, fn(I) -> B) -> R
 Aditionally, Impala implicitly declares the following continuation which is usable inside ```block_expr```:
 
 * ```break``` of type ```fn(B) -> !```
+
    Invoking this continuation returns from the current [[Function Expression]] with a value of type ```B```.
 
 Since ```block_expr``` also calls exits the current [[Function Expression]],  its type must be ```B```, too.
