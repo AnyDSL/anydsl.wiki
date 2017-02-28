@@ -15,7 +15,7 @@
 ## Syntax
 
 ```Rust
-if_expr ::= if expr_c block_expr_t [else block_expr_f]
+if_expr ::= 'if' expr_c block_expr_t ['else' block_expr_f]
 ```
 
 Note that in contrast to most imperative language like C/C++ or Java, an [[If]]-construct is not a statement but an expression and, thus, yields a value.

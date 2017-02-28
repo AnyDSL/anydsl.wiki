@@ -13,7 +13,7 @@
 ## Syntax
 
 ```Rust
-for param_list in f '(' args ')' block_expr
+'for' param_list in map_expr block_expr
 ```
 
 Note that in contrast to most imperative language like C/C++ or Java, a ```for```-construct is not a statement but an expression and, thus, yields a value.
