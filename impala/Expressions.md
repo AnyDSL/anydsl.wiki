@@ -46,4 +46,4 @@ Operator | Description | Associativity
 `*` `/` `%` | [[Infix Expression]] (multiplication/division/remainder) | left-to-right
 `+` `-` | [[Infix Expression]] (addition/subtraction) | left-to-right
 `<<` `>>` | [[Infix Expression]] (bitwise left/right shift) | left-to-right
-`<` `<=` `>` `>=` | [[Infix Expression]] (relational less/less equal/greater/greater equal) | left-to-right
+`<` `<=` `>` `>=` | [[Infix Expression]] (less/less equal/greater/greater equal) | left-to-right
