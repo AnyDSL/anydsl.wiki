@@ -36,7 +36,7 @@ The type of the whole ```for``` expression is ```B```.
 
 # Semantics
 
-TODO
+Since a ```for``` expression is just syntactic sugar, see [[Map Expression]].
 
 # Examples
 
