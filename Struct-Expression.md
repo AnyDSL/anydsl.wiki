@@ -12,7 +12,7 @@
 # Syntax
 
 ```
-struct_expr ::= identifier '{' (identifier ':' expr ',')* '}'
+struct_expr ::= ast_type_app_expr '{' (identifier ':' expr ',')* '}'
 ```
 
 The last comma is optional.
