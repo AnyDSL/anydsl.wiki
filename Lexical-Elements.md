@@ -13,7 +13,7 @@
 
 # Identifiers
 
-```rust
+```
 identifier ::= nondigit (nondigit | digit)*
 nondigit   ::= [_a-zA-Z]
 digit      ::= [0-9]
@@ -23,7 +23,7 @@ digit      ::= [0-9]
 
 Some identifiers are reserved *keywords* which have a special meaning in an Impala program.
 
-```rust
+```
 one of:
 
 as else enum extern fn for if impl in let mut static struct trait type while with
@@ -40,7 +40,7 @@ See [[Function Item]], [[While Expression]], [[If Expression]], [[For Expression
 # Punctators
 
 This tokens have a special meaning depending on the context they occur in:
-```rust
+```
 [ ] ( ) { } . ->
 ++ -- & * + - ~ !
 / % << >> < > <= >=
