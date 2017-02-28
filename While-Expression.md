@@ -27,9 +27,9 @@ The body ```block_expr``` must be of type unit ```()``` or of type ```<no-return
 If ```expr_c``` evaluates to ```true```, the body expression ```block_expr``` evaluates and the ```while```-expression is evalulated again.
 Additionally, impala implicitly declares two continuations which are usable inside ```block_expr```:
 
-1. ```continue``` of type ```fn()```. 
+1. ```continue``` of type ```fn() -> !```. 
    Invoking this continuation jumps to the next iteration of this loop.
-2. ```break``` of type ```fn()```.
+2. ```break``` of type ```fn() -> !```.
    Invoking this continuation jumps to the pointer *after* the loop.
 
 These continuations are first-class citizens and can be passed to other functions.
@@ -37,6 +37,28 @@ These continuations are first-class citizens and can be passed to other function
 # Examples
 
 ```rust
-TODO
+fn main(mut x: int) -> () {
+    while x < 23 {
+        ++x
+    }
+
+    while x < 42 {
+        let outer_break = continue;
+        let outer_continue = continue;
+        while x < 42 {
+            if x == 1 {
+                continue()
+            }
+            if x == 2 {
+                outer_continue()
+            }
+            if x == 3 {
+                break()
+            }
+            if x == 1 {
+                outer_break()
+            }
+        }
+    }
 
 ```
