@@ -36,10 +36,10 @@ As impala currently does not ship with a standard library, ```impala``` emits LL
 We link via ```clang``` small C-wrappers to communicate with the outside world and to build the final executable. So let's compile ```hello_world.impala```:
 ```bash
 cd impala/test
-clang infrastructure/call_impala_main.c -O2 -c    # compile wrappers
+clang infrastructure/lib.c -O2 -c                 # compile wrappers
 impala --emit-llvm -O2 codegen/hello_world.impala # produce hello_world.bc
-# link wrapper and hello_world.bc to executable
-clang hello_world.bc call_impala_main.o       
+# link wrapper and hello_world.ll to executable
+clang hello_world.ll lib.o       
 ./a.out
 ```
 
