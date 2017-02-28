@@ -26,11 +26,11 @@ If the optional ```else```-clause is elided, its type is unit: ```()```.
 
 # Semantics
 
-If ```expr_c``` evaluates to ```true```, the whole expression evaluates to ```block_expr_then```.
-Otherwise, it evaluates to ```block_expr_else```.
+If ```expr_c``` evaluates to ```true```, the whole expression evaluates to ```block_expr_t```.
+Otherwise, it evaluates to ```block_expr_f```.
 
 Note that an ```if```-expression is lazy.
-This means, that ```block_expr_then``` or ```block_expr_else```, respectively, are evaluated after the whole ```if```-expression has been evaluated.
+This means, that ```block_expr_t``` or ```block_expr_f```, respectively, are evaluated after the whole ```if```-expression has been evaluated.
 
 # Examples
 
