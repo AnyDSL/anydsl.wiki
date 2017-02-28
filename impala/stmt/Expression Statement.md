@@ -2,17 +2,16 @@
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
 **Contents**
 
-- [Expression Statement](#expression-statement)
-  - [Syntax](#syntax)
-  - [Typing](#typing)
-  - [Semantics](#semantics)
-  - [Example](#example)
+- [Syntax](#syntax)
+- [Typing](#typing)
+- [Semantics](#semantics)
+- [Example](#example)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
 # Syntax
 
-```rust
+```
 expr_stmnt     ::= expr;
                  | stmt_like_expr
 

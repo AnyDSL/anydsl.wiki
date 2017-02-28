@@ -11,7 +11,7 @@
 
 # Syntax
 
-```rust
+```
 block_expr ::=  '{' statement* [ expr ] '}'
              | '@{' statement* [ expr ] '}'
              | '${' statement* [ expr ] '}'

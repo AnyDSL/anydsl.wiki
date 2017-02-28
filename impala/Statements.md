@@ -2,8 +2,7 @@
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
 **Contents**
 
-- [Statements](#statements)
-  - [Syntax](#syntax)
+- [Syntax](#syntax)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -12,7 +11,7 @@ Most constructs are [[Expressions]].
 
 # Syntax
 
-```rust
+```
 stmnt ::== asm_stmt
          | expr_stmt
          | item_stmt

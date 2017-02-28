@@ -11,7 +11,7 @@
 
 # Syntax
 
-```rust
+```
 indefinite_array_expr ::=
 ```
 

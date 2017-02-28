@@ -14,7 +14,7 @@
 
 ## Syntax
 
-```rust
+```
 primary_expr ::= literal
                | path_expr
                | char

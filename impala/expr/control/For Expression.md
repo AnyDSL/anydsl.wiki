@@ -9,7 +9,7 @@
 
 # Syntax
 
-```Rust
+```
 'for' param_list in map_expr block_expr
 ```
 

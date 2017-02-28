@@ -11,7 +11,7 @@
 
 # Syntax
 
-```Rust
+```
 while_expr ::= 'while' expr_c block_expr
 ```
 

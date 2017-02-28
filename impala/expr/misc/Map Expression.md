@@ -11,7 +11,7 @@
 
 # Syntax
 
-```rust
+```
 map expression
 ```
 

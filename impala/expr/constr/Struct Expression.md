@@ -11,7 +11,7 @@
 
 # Syntax
 
-```rust
+```
 struct_expr ::= identifier '{' (identifier ':' expr ',')* '}'
 ```
 

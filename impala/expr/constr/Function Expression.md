@@ -11,7 +11,7 @@
 
 # Syntax
 
-```rust
+```
 fn_expr ::=
 ```
 

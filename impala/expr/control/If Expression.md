@@ -11,7 +11,7 @@
 
 # Syntax
 
-```Rust
+```
 if_expr ::= 'if' expr_c block_expr_t ['else' block_expr_f]
 ```
 

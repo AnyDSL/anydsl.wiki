@@ -11,7 +11,7 @@
 
 # Syntax
 
-```rust
+```
 definite_array_expr ::= '[' (expr,)* ']'
                       | '[' expr';' literal ']'
 ```
