@@ -45,5 +45,6 @@ clang hello_world.ll lib.o
 
 # Troubleshooting
 
-Please make sure that LLVM and clang is properly built.
+* double-check that your fresh build of llvm & clang is in your path.
+* Please make sure that LLVM and clang is properly built.
 If you used too many threads (see your ```config.sh```), you may run out of memory during linking.
