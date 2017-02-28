@@ -25,6 +25,9 @@ The last comma in the first case is optinal.
 
 # Semantics
 
+1. All elements are evaluated from left to right and packed into a [[Definite Array]].
+2. The expression is evaluated and ```n```-times duplicated in order to be packed into a [[Definite Array]].
+
 # Examples
 
 ```rust
