@@ -38,7 +38,7 @@ Impala emits a warning if an expression does not have a side-effect.
 # Example
 
 ```rust
-23;
 f();
+23; // warning: expression without side-effect
 if true { true } else { false } // no semicolon needed for a stmt_like_expr
 ```
