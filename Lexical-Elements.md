@@ -13,7 +13,7 @@
 
 # Identifiers
 
-```
+```ebnf
 identifier ::= nondigit (nondigit | digit)*
 nondigit   ::= [_a-zA-Z]
 digit      ::= [0-9]
