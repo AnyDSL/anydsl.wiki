@@ -15,7 +15,7 @@
 while_expr ::= 'while' expr_c block_expr
 ```
 
-Note that in contrast to most imperative language like C/C++ or Java, a ```while```-construct is not a statement but an expression and, thus, yields a value.
+Note that in contrast to most imperative languages like C/C++ or Java, a ```while```-construct is not a statement but an expression and, thus, yields a value.
 
 # Typing
 

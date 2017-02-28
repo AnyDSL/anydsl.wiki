@@ -28,8 +28,10 @@ If ```expr``` is elidid the type is unit: ```()```.
 
 # Semantics
 
-First, all statements consecutively evaluate.
-Then, the closing ```expr``` (if present) evaluates.
+All [[Item Statements]] within a block exrpression's statement list are bound.
+This is similar to a ```letrec``` in functional languages.
+Then, all statements consecutively evaluate.
+Finally, the closing ```expr``` (if present) evaluates.
 This is the evaluation of the whole block expression.
 If ```expr``` is elided, unit ```()``` is yielded.
 

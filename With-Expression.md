@@ -13,28 +13,34 @@
 'with' param_list in map_expr block_expr
 ```
 
-Note that in contrast to most imperative language like C/C++ or Java, a ```with```-construct is not a statement but an expression and, thus, yields a value.
+Note that in contrast to most imperative languages like C/C++ or Java, a ```with```-construct is not a statement but an expression and, thus, yields a value.
 
 # Typing
 
 A ```with```-expression is syntactic sugar for:
 ```rust```
-f(args, |param_list, break: fn(B)| -> ! block_expr
+f(args, |param_list, break| -> ! block_expr)
 ```
 
-Additionally, impala implicitly declares the following continuation which is usable inside ```block_expr```:
+Suppose ```f``` has type:
+```rust
+fn(A, fn(I) -> B) -> R
+```
+```args``` must be of type ```A``` and ```param_list``` of type ```I```.
+Aditionally, Impala implicitly declares the following continuation which is usable inside ```block_expr```:
 
-* ```break``` of type ```fn() -> !```
-    Invoking this continuation jumps to the pointer *after* the loop.
+* ```break``` of type ```fn(B) -> !```
+   Invoking this continuation returns from the current [[Function Expression]] with a value of type ```B```.
 
+Since ```block_expr``` also calls exits the current [[Function Expression]],  its type must be ```B```, too.
+The type of the whole ```with``` expression is ```R```---whatever is yielded by invoking ```f```.
 
 # Semantics
 
-TODO
-
-This expression is like a [[For Expression]]] without the creation of a ```continue``` continuation.
+Since a ```for``` expression is just syntactic sugar, see [[Map Expression]].
 
 # Examples
 
 ```rust
+TODO
 ```
