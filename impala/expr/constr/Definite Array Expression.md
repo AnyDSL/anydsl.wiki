@@ -10,9 +10,7 @@
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
-# Definite Array Expression
-
-## Syntax
+# Syntax
 
 ```rust
 definite_array_expr ::= '[' (expr,)* ']'
@@ -21,11 +19,11 @@ definite_array_expr ::= '[' (expr,)* ']'
 
 The last comma is optional.
 
-## Typing
+# Typing
 
-## Semantics
+# Semantics
 
-## Examples
+# Examples
 
 ```rust
 ```

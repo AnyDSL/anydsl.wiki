@@ -10,9 +10,7 @@
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
-# Struct Expression
-
-## Syntax
+# Syntax
 
 ```rust
 struct_expr ::= identifier '{' (identifier ':' expr ',')* '}'
@@ -20,11 +18,11 @@ struct_expr ::= identifier '{' (identifier ':' expr ',')* '}'
 
 The last comma is optional.
 
-## Typing
+# Typing
 
-## Semantics
+# Semantics
 
-## Examples
+# Examples
 
 ```rust
 ```

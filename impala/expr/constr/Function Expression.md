@@ -10,19 +10,17 @@
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
-# Function Expression
-
-## Syntax
+# Syntax
 
 ```rust
 fn_expr ::=
 ```
 
-## Typing
+# Typing
 
-## Semantics
+# Semantics
 
-## Examples
+# Examples
 
 ```rust
 TODO

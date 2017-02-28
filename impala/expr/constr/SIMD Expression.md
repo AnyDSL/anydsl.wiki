@@ -10,9 +10,7 @@
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
-# SIMD Expression
-
-## Syntax
+# Syntax
 
 ```rust
 simd_expr ::=
@@ -20,11 +18,11 @@ simd_expr ::=
 
 The last comma is optional.
 
-## Typing
+# Typing
 
-## Semantics
+# Semantics
 
-## Examples
+# Examples
 
 ```rust
 ```
