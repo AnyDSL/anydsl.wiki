@@ -53,3 +53,4 @@ Operator | Description | Associativity
  `|` | [[Infix Expression]] (bitwise  OR) | left-to-right
 `&&` | [[Infix Expression]] (logical AND) | left-to-right
 `||` | [[Infix Expression]] (logical  OR) | left-to-right
+`=` <br/> `*=` `/=``%=`  <br/> `+=` `-=` <br/> `<<=` `>>=`  <br/> `&=` `^=``|=` | [[Infix Expression]] (assignment) <br/> [[Infix Expression]] (assign by sum/difference) <br/> [[Infix Expression]] (assign by product/quotient/remainder) <br/> [[Infix Expression]] (assign by bitwise left/right shift) <br/> [[Infix Expression]] (assign by bitwise AND/XOR/OR) | right-to-left
