@@ -12,7 +12,7 @@
 # Syntax
 
 ```
-indefinite_array_expr ::=
+indefinite_array_expr ::= '[' literal ':' type ']'
 ```
 
 # Typing
