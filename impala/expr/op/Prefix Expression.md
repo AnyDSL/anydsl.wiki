@@ -10,19 +10,17 @@
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
-# Prefix Expression
-
-## Syntax
+# Syntax
 
 ```rust
 prefix expression
 ```
 
-## Typing
+# Typing
 
-## Semantics
+# Semantics
 
-## Examples
+# Examples
 
 ```rust
 ```
