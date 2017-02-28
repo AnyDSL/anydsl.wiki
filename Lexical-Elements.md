@@ -13,7 +13,7 @@
 
 # Identifiers
 
-```EBNF
+```
 identifier ::= nondigit (nondigit | digit)*
 nondigit   ::= [_a-zA-Z]
 digit      ::= [0-9]
@@ -21,11 +21,9 @@ digit      ::= [0-9]
 
 ## Keywords
 
-Some identifiers are reserved *keywords* which have a special meaning in an Impala program.
+Some identifiers are reserved *keywords* which have a special meaning in an Impala program:
 
 ```
-one of:
-
 as else enum extern fn for if impl in let mut static struct trait type while with
 true false
 bool int uint float double
