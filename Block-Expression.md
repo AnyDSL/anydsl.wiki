@@ -23,6 +23,7 @@ Additionally, a block expression may start with ```@``` or ```$```.
 # Typing
 
 The type of a block expression is the type of ```expr```.
+Note that the type of ```expr``` may be ```<no-return>```.
 If ```expr``` is elidid the type is unit: ```()```.
 
 # Semantics
