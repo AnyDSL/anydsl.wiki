@@ -41,10 +41,13 @@ Nesting of expressions disambiguated by according to this table:
 
 Operator | Description | Associativity 
 ---------|-------------|--------------
-`++` `--` | [[Postfix Expression]] | left-to-right
-`()` | [[Map Expression]] | left-to-right
-`[]` | [[Type Application Expression]] |
-`.`  | [[Field Expression]] |
--
-asdf | asdf | asdf
+`++` `--` <br/>
+`()` <br/>
+`[]` <br/>
+`.`  | 
+[[Postfix Expression]] <br/>
+[[Map Expression]] <br/>
+[[Type Application Expression]] <br/>
+[[Field Expression]] <br/>
+left-to-right
 
