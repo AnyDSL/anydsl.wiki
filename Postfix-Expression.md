@@ -13,7 +13,7 @@
 
 ```
 postfix_expr ::= expr op
-op           ::= `++` | `--`
+op           ::= '++' | '--'
 ```
 
 # Typing
