@@ -38,7 +38,8 @@ Aditionally, Impala implicitly declares two continuations which are usable insid
    Invoking this continuation re-enters the generator because this causes the current [[Function Expression]] to return with a value of type ```C```.
 2. ```break``` of type ```fn(B) -> !```
 
-   Invoking this continuation prematurely exits the whole loop.
+   This is the return-continuation of the call to the generator ```f```.
+   Thus, invoking this continuation prematurely exits the whole loop.
    Since the generator's return type is ```B```, breaking must also yield something of type ```B```.
 
 Since ```block_expr``` also calls the generator again, its type must be ```C```.
