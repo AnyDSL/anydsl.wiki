@@ -12,7 +12,8 @@
 # Syntax
 
 ```
-prefix expression
+prefix_expr ::= op expr
+op          ::= '+' | '-' | '~' | '&' | '&mut' | '*'
 ```
 
 # Typing
