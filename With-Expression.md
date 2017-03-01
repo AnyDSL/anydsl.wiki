@@ -40,7 +40,7 @@ The type of the whole ```with``` expression is ```R```---whatever is yielded by 
 
 # Semantics
 
-Since a ```for``` expression is just syntactic sugar, see [[Map Expression]].
+Since a ```with``` expression is just syntactic sugar, see [[Map Expression]].
 
 # Examples
 
