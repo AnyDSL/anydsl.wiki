@@ -12,7 +12,7 @@
 # Syntax
 
 ```
-'with' param_list in map_expr block_expr
+'with' param_list 'in' map_expr block_expr
 ```
 
 Note that in contrast to most imperative languages like C/C++ or Java, a ```with```-construct is not a statement but an expression and, thus, yields a value.
