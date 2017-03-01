@@ -12,7 +12,8 @@
 # Syntax
 
 ```
-postfix expression
+postfix_expr ::= expr op
+op           ::= `++` | `--`
 ```
 
 # Typing
