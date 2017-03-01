@@ -29,7 +29,7 @@ Suppose ```f``` has type:
 fn(A, fn(I) -> B) -> R
 ```
 ```args``` must be of type ```A``` and ```param_list``` of type ```I```.
-Aditionally, Impala implicitly declares the following continuation which is usable inside ```block_expr```:
+Additionally, Impala implicitly declares the following continuation which is usable inside ```block_expr```:
 
 * ```break``` of type ```fn(B) -> !```
 
