@@ -87,7 +87,7 @@ Operator | Description | Associativity
     ```rust
     (a += b) += c
     ```
-    Whereas C binds like this because:
+    Whereas C binds like this:
     ```rust
     a += (b += c)
     ```
