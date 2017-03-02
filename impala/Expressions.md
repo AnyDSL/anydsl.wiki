@@ -54,3 +54,19 @@ Operator | Description | Associativity
 `&&` | [[Infix Expression]] (logical AND) | left-to-right
 `||` | [[Infix Expression]] (logical  OR) | left-to-right
 `=` <br/> `*=` `/=``%=`  <br/> `+=` `-=` <br/> `<<=` `>>=`  <br/> `&=` `^=``|=` | [[Infix Expression]] (assignment) <br/> [[Infix Expression]] (assign by sum/difference) <br/> [[Infix Expression]] (assign by product/quotient/remainder) <br/> [[Infix Expression]] (assign by bitwise left/right shift) <br/> [[Infix Expression]] (assign by bitwise AND/XOR/OR) | left-to-right
+
+## Comparison with C
+
+* `&`, `^` and `|` bind stronger than assignments. This is more intuitive.
+* All relations share the same precedence. This means
+    ```rust
+    a == b < c
+    ```
+    binds in Impala like this because all [infix operators](Infix Expression) bind from left to right:
+    ```rust
+    (a == b) < c
+    ```
+    Whereas C binds like this because ``==`` binds weaker than ``<``:
+    ```C
+    a == (b < c)
+    ```
