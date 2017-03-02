@@ -68,6 +68,9 @@ Operator | Description | Associativity
     (a == b) < c
     ```
     Whereas C binds like this because ``==`` binds weaker than ``<``:
-    ```C
+    ```rust
     a == (b < c)
     ```
+    Rationale: 
+    This is such a subtle thing hardly anyone knows.
+    Some C-compilers emit a warning if the programmer relies on this precedence (```-Wparentheses``` implied by ```-Wall``` by ```gcc```).
