@@ -59,6 +59,7 @@ Operator | Description | Associativity
 
 * `&`, `^` and `|` bind stronger than assignments. This is more intuitive.
 * All relations share the same precedence. This means
+    
     ```rust
     a == b < c
     ```
