@@ -5,6 +5,8 @@
 - [Syntax](#syntax)
 - [Typing](#typing)
 - [Semantics](#semantics)
+    - [General](#general)
+    - [Assignments](#assignments)
 - [Examples](#examples)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->

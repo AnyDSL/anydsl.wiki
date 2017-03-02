@@ -4,6 +4,7 @@
 
 - [Syntax](#syntax)
 - [Precedence](#precedence)
+  - [Comparison with C](#comparison-with-c)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
