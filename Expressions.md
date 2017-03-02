@@ -75,7 +75,7 @@ Operator | Description | Associativity
     Rationale: 
     This is such a subtle thing hardly anyone knows.
     Some C-compilers emit a warning if the programmer relies on this precedence (```-Wparentheses``` implied by ```-Wall``` in ```gcc```).
-* The `as` expression binds strongest of all binary operators.
+* The [as](Cast Expression) binds strongest of all binary operators.
 * Assignments' associativity is left-to-right instead of right-to-left. 
     So
     ```rust
