@@ -93,5 +93,5 @@ Operator | Description | Associativity
     ```
     Rationale: 
     This makes all binary operator consistently left-to-right associative.
-    and the expression doesn't type anyway because all assignments yield unit ```()```.
+    However, the expression doesn't type anyway because all assignments yield unit ```()```.
     So there is not much point for complaints.
