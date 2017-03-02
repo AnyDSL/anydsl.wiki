@@ -74,4 +74,22 @@ Operator | Description | Associativity
     ```
     Rationale: 
     This is such a subtle thing hardly anyone knows.
-    Some C-compilers emit a warning if the programmer relies on this precedence (```-Wparentheses``` implied by ```-Wall``` by ```gcc```).
+    Some C-compilers emit a warning if the programmer relies on this precedence (```-Wparentheses``` implied by ```-Wall``` in ```gcc```).
+* The `as` expression binds strongest of all binary operators.
+* Assignments' associativity is left-to-right instead of right-to-left. 
+    So
+    ```rust
+    a += b += c
+    ```
+    binds in Impala like this:
+    ```rust
+    (a += b) += c
+    ```
+    Whereas C binds like this because:
+    ```rust
+    a += (b += c)
+    ```
+    Rationale: 
+    This makes all binary operator consistently left-to-right associative.
+    and the expression doesn't type anyway because all assignments yield unit ```()```.
+    So there is not much point for complaints.
