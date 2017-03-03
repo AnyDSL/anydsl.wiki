@@ -13,6 +13,7 @@ asm_stmt ::= 'asm'(string+                                                    ')
            | 'asm'(string+ ':' ('string',)*'                                  ')' ';'
            | 'asm'(string+ ':' ('string',)*' :' ('string',)*'                 ')' ';'
            | 'asm'(string+ ':' ('string',)*' :' ('string',)* ':' ('string',)* ')' ';'
+```
 
 # Typing
 
