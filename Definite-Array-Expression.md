@@ -31,4 +31,7 @@ The last comma in the first case is optinal.
 # Examples
 
 ```rust
+let a = [1, 2, 3];
+let b = [[1, 2], [3, 4]];
+let c = [23, .. 4];
 ```
