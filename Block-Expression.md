@@ -28,7 +28,7 @@ If ```expr``` is elidid the type is unit: ```()```.
 
 # Semantics
 
-All [[Item Statements]] within a block exrpression's statement list are bound.
+All [item statements](Item Statement) within a block exrpression's statement list are bound.
 This is similar to a ```letrec``` in functional languages.
 Then, all statements consecutively evaluate.
 Finally, the closing ```expr``` (if present) evaluates.
