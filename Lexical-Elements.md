@@ -6,6 +6,12 @@
 - [Identifiers](#identifiers)
   - [Keywords](#keywords)
 - [Punctators](#punctators)
+- [Literals](#literals)
+  - [Integer Literals](#integer-literals)
+  - [Float Literals](#float-literals)
+  - [Char Literals](#char-literals)
+  - [String Literals](#string-literals)
+  - [Examples](#examples)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
