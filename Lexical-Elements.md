@@ -97,8 +97,8 @@ float_literal ::= digit digit_* '.' digit_* float_suffix
 
 hex_float     ::= '0x' hex_digit_* '.' digit_* ['p''P'] digit_* float_suffix
 
-float_suffix ::= /*empty*/
-             | 'h' | 'f' | 'f16' | 'f32' | 'f64'
+float_suffix  ::= /*empty*/
+                | 'h' | 'f' | 'f16' | 'f32' | 'f64'
 ```
 
 ## Char Literals
