@@ -40,12 +40,12 @@ This snippet of Impala code declares two functions:
 
   * _hello_, which is declared **extern**, that is, callable from C, outside Impala. It has the signature **() -> ()**, which means it takes no argument and returns nothing.
 
-To actually run this impala code, you need a host program in C/C++. This is how a typical C program would call the "hello" function from Impala:
+To actually run this impala code, you need a host program in C. This is how a typical C program would call the "hello" function from Impala:
 
 ```C
 #include <stdio.h>
 
-extern "C" void hello();
+void hello();
 
 void println(const char* str) {
     puts(str);
@@ -61,15 +61,52 @@ Now, to compile and run this code, you can type in a console:
 
 ```
 impala hello.impala -emit-llvm
+llvm-as hello.ll
 clang hello.c hello.bc -o hello
 ```
 
-The impala compiler will generate two files:
+The equivalent C++ program requires ```hello``` and ```println``` to be declared as ```extern "C"``` to avoid C++ name mangling:
+
+```C++
+#include <stdio.h>
+
+extern "C" void hello();
+
+extern "C"
+void println(const char* str) {
+    puts(str);
+}
+
+int main(int arc, char** argv) {
+    hello();
+    return 0;
+}
+```
+
+The compilation works as before:
+
+```
+impala hello.impala -emit-llvm
+llvm-as hello.ll
+clang hello.cpp hello.bc -o hello
+```
+
+The impala compiler will generate:
 
   * "hello.ll": a file that contains the LLVM assembly in a human readable format
+
+From this, llvm-as will generate:
+
   * "hello.bc": a file that contains the corresponding LLVM bytecode
 
 You can use either of these files to link the impala code with the C program using clang.
+
+In case you want to compile your C/C++ using gcc, you need to generate an object file from the .ll:
+```
+impala hello.impala -emit-llvm
+llc -filetype=obj hello.ll
+gcc hello.c hello.o -o hello
+```
 
 # Language Syntax
 
