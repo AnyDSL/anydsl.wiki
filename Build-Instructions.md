@@ -45,6 +45,10 @@ clang hello_world.ll lib.o
 
 # Troubleshooting
 
-* double-check that your fresh build of llvm & clang is in your path.
+* Double-check that your fresh build of llvm & clang is in your path.
 * Please make sure that LLVM and clang is properly built.
 If you used too many threads (see your ```config.sh```), you may run out of memory during linking.
+* If you are debugging thorin/impala you may be annoyed that gdb is so slow.
+    This is because thorin/impala links to LLVM.
+    Use ```: ${LLVM:=false}``` in your ```config.sh``` to disable LLVM support.
+
