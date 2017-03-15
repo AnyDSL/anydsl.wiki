@@ -50,5 +50,9 @@ clang hello_world.ll lib.o
 If you used too many threads (see your ```config.sh```), you may run out of memory during linking.
 * If you are debugging thorin/impala you may be annoyed that gdb is so slow.
     This is because thorin/impala links to LLVM.
-    Use ```: ${LLVM:=false}``` in your ```config.sh``` to disable LLVM support.
+    Use 
+    ```bash
+    : ${LLVM:=false}
+    ``` 
+    in your ```config.sh``` to disable LLVM support.
 
