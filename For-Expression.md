@@ -20,7 +20,7 @@ Note that in contrast to most imperative languages like C/C++ or Java, a ```for`
 # Typing
 
 A ```for```-expression is syntactic sugar for:
-```rust```
+```rust
 f(args, |param_list, continue| -> ! block_expr)
 ```
 
