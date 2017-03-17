@@ -45,7 +45,12 @@ f16 f32 f64
 ```
 Furthermore, ```return```, ```continue``` and ```break``` play a special role although they are technically not keywords.
 
-See [[Function Item]], [[While Expression]], [[If Expression]], [[For Expression ]], [[Function Expression]].
+See 
+* [[Function Item]]
+* [[If Expression]]
+* [[For Expression]]
+* [[Function Expression]]
+* [[While Expression]]
 
 # Punctators
 
