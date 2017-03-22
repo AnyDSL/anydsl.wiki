@@ -3,6 +3,7 @@
 * [[Home]]
 * [[Build Instructions]]
 * [[Hacking]]
+* [[Debugging]]
 * [[Coding Style]]
 
 **[Impala](https://github.com/AnyDSL/impala)**
