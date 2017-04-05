@@ -128,27 +128,29 @@ fn main() -> () {
 ```
 
 Built-in variables types are:
-       
-    Name    |                Type                      |   Size
-  ----------|------------------------------------------|----------
-     i8     | Signed integer                           | 1 bytes
-     i16    | Signed integer                           | 2 bytes
-     i32    | Signed integer                           | 4 bytes
-     i64    | Signed integer                           | 8 bytes
-     u8     | Unsigned integer                         | 1 bytes
-     u16    | Unsigned integer                         | 2 bytes
-     u32    | Unsigned integer                         | 4 bytes
-     u64    | Unsigned integer                         | 8 bytes
-     f16    | Floating point number (half precision)   | 2 bytes
-     f32    | Floating point number (single precision) | 4 bytes
-     f64    | Floating point number (double precision) | 8 bytes
-     int    | Signed integer (alias for i32)           | 4 bytes
-     uint   | Unsigned integer (alias for u32)         | 4 bytes
-     half   | Floating point number (alias for f16)    | 2 bytes
-     float  | Floating point number (alias for f32)    | 4 bytes
-     double | Floating point number (alias for f64)    | 8 bytes
-     bool   | Boolean value                            | 1 bit
-     ()     | Unit type (void)                         | 0 byte
+
+
+
+ |  Name     |                Type                      |   Size   |
+ |-----------|------------------------------------------|----------|
+ |    i8     | Signed integer                           | 1 bytes  |
+ |    i16    | Signed integer                           | 2 bytes  |
+ |    i32    | Signed integer                           | 4 bytes  |
+ |    i64    | Signed integer                           | 8 bytes  |
+ |    u8     | Unsigned integer                         | 1 bytes  |
+ |    u16    | Unsigned integer                         | 2 bytes  |
+ |    u32    | Unsigned integer                         | 4 bytes  |
+ |    u64    | Unsigned integer                         | 8 bytes  |
+ |    f16    | Floating point number (half precision)   | 2 bytes  |
+ |    f32    | Floating point number (single precision) | 4 bytes  |
+ |    f64    | Floating point number (double precision) | 8 bytes  |
+ |    int    | Signed integer (alias for i32)           | 4 bytes  |
+ |    uint   | Unsigned integer (alias for u32)         | 4 bytes  |
+ |    half   | Floating point number (alias for f16)    | 2 bytes  |
+ |    float  | Floating point number (alias for f32)    | 4 bytes  |
+ |    double | Floating point number (alias for f64)    | 8 bytes  |
+ |    bool   | Boolean value                            | 1 bit    |
+ |    ()     | Unit type (void)                         | 0 byte   |
 
 Constant literals use a suffix to distinguish their types: 3u is of type uint, whereas 5i8 is of type i8. Definite arrays have type [<element type> * size], and indefinite arrays have type [<element type>].
 
