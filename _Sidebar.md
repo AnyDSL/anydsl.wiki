@@ -25,6 +25,7 @@
         * [[Block Expression]]
         * [[For Expression]]
         * [[If Expression]]
+        * [[Match Expression]]
         * [[While Expression]]
         * [[With Expression]]
     * Constructors
