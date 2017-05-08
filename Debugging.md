@@ -12,7 +12,7 @@ This page provides some tips how to debug Impala/Thorin.
     call world.thorin()
     call world.write_thorin("my_file_world.thorin")
     ```
-* You can also add the following to your ~/.gdbinit file:
+* You can also add the following to your ```~/.gdbinit``` file:
     ```gdb
     define tos
       call $arg0->to_string()
