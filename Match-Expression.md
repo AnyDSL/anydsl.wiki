@@ -36,7 +36,7 @@ A match expression tests whether a given expression corresponds to each of the p
 let x = (5, 6, 6);
 let z = match x {
     (5, 7, 6) => 8,
-    (_, x, 6) => x, // x is 6 here, and not (5, 6)
+    (_, x, 6) => x, // x is 6 here, and not (5, 6, 6)
     _ => 4          // all cases must be handled
 };
 // z = 6
