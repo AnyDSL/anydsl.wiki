@@ -110,7 +110,7 @@ gcc hello.c hello.o -o hello
 
 ## Runtime
 
-A minimal runtime that provides functionality for allocating memory on different devices (CPU / GPU) is provided by the [runtime](https://github.com/AnyDSL/runtime).
+A minimal runtime that provides functionality for allocating memory on different devices (CPU / GPU) is provided by the [runtime](https://github.com/AnyDSL/runtime). The runtime provides also functionality for [device code generation and execution](AnyDSL/anydsl/wiki/Device-Code-Generation-and-Execution).
 
 
 # Language Syntax
