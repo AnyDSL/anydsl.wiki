@@ -108,6 +108,11 @@ llc -filetype=obj hello.ll
 gcc hello.c hello.o -o hello
 ```
 
+## Runtime
+
+A minimal runtime that provides functionality for allocating memory on different devices (CPU / GPU) is provided by the [runtime](https://github.com/AnyDSL/runtime).
+
+
 # Language Syntax
 
 ## Variables
