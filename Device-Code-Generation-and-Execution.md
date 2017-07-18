@@ -110,5 +110,27 @@ with acc.exec(grid, block) {
 
 # Device Intrinsics
 
+The ```Intrinsics``` struct is provided to abstract over device-specific intrinsics, similar to the ```Accelerator``` struct:
+```Rust
+struct Intrinsics {
+  expf  : fn(f32) -> f32,
+  sinf  : fn(f32) -> f32,
+  cosf  : fn(f32) -> f32,
+  logf  : fn(f32) -> f32,
+  sqrtf : fn(f32) -> f32,
+  powf  : fn(f32, f32) -> f32,
+  ...
+}
+```
+
+Using one of the pre-defined intrinsics allows to use the same code for different devices:
+```Rust
+let math = cuda_intrinsics;
+...
+with acc.exec(grid, block) {
+ let idx = acc.tidx();
+ out(idx) = math.sinf(in(idx));
+}
+```
 
 # Example
