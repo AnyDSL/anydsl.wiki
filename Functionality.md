@@ -1,0 +1,87 @@
+The runtime provides convenience functions that are required in order to execute code on different devices:
+- allocate, copy, and release memory on a device
+- code generation and execution for different devices
+- intrinsics for different devices
+
+# Platforms
+
+When building the runtime, it looks for the following platforms and builds the platform if it is found:
+
+0. Host CPU (default, always present)
+1. CUDA
+2. OpenCL
+3. HSA
+
+Each platform will have devices associated at runtime. Devices are enumerated starting with 0.
+For example, properly configured system with a NVIDIA GPU A will result in the following configuration:
+Platform 0: Host
+Platform 1: CUDA
+  - Device 0: GPU A
+Platform 2: OpenCL
+  - Device 0: GPU A
+Platform 3: HSA
+ - dummy platform, no device
+
+Calling runtime functions for a platform or device that is not present terminates the program.
+
+# Memory Management
+
+Memory management functions work on ```Buffers``` that track the device & platform (```device```) and the allocated memory (```data```): 
+```Rust
+struct Buffer {
+    device: i32,
+    data: &[i8]
+}
+```
+
+Convenience functions are provided to allocate, copy, and release memory. These work on Buffers and the platform will be implicitly injected and derived when needed. 
+
+```rust
+fn alloc_cpu(size: i32) -> Buffer;
+fn alloc_cuda(dev: i32, size: i32) -> Buffer;
+fn alloc_opencl(dev: i32, size: i32) -> Buffer;
+fn alloc_hsa(dev: i32, size: i32) -> Buffer;
+
+fn release(buf: Buffer) -> ();
+
+fn copy(src: Buffer, dst: Buffer, size: i32) -> ();
+fn copy_offset(src: Buffer, off_src: i32, dst: Buffer, off_dst: i32, size: i32) -> ();
+```
+
+# Code Generation and Execution
+
+Code generation and execution for a platform is exposed via functions in Impala:
+0. Host CPU: by default all code will be generate for the host CPU
+1. CUDA: ```cuda``` and ```nvvm```
+2. OpenCL: ```opencl```
+3. HSA: ```amdgpu```
+The signature for the code generations backends is as follows:
+```Rust
+backend(device, grid, block, fun);
+```
+- device: the device of the corresponding platform
+- grid & block: blocking of the problem into sub-problems
+- fun: function for which code will be generated
+
+A typical example will look like this:
+```Rust
+let grid   = (1024, 1024, 1);
+let block  = (32, 1, 1);
+let device = 0;
+cuda(device, grid, block, || { ... out(idx) = in(idx); };
+```
+
+Using the ```with``` syntax results in a more pleasing syntax:
+```Rust
+let grid   = (1024, 1024, 1);
+let block  = (32, 1, 1);
+let device = 0;
+with cuda(device, grid, block) {
+ ...
+ out(idx) = in(idx);
+}
+```
+
+# Device Intrinsics
+
+# Example
