@@ -43,18 +43,18 @@ Nesting of expressions is disambiguated according to this table:
 Operator | Description | Associativity 
 ---------|-------------|--------------
 `++` `--` <br/> `()` <br/> `[]` <br/> `.` | [[Postfix Expression]] (increment/decrement) <br/> [[Map Expression]] <br/> [[Type Application Expression]] <br/> [[Field Expression]] | left-to-right
-`++` `--` <br/> `+` `-` <br/> `!` <br/> `~` <br/> `*` <br/> `&` `&mut` <br/> `|` `||` | [[Prefix Expression]] (increment/decrement) <br/> [[Prefix Expression]] (unary plus/minus) <br/> [[Prefix Expression]] (logical/bitwise NOT) <br/> [[Prefix Expression]] (alloc) <br/> [[Prefix Expression]] (dereference) <br/> [[Prefix Expression]] (address-of/mutable address-of) <br/> [[Function Expression]] | right-to-left
+`++` `--` <br/> `+` `-` <br/> `!` <br/> `~` <br/> `*` <br/> `&` `&mut` <br/> `\|` `\|\|` | [[Prefix Expression]] (increment/decrement) <br/> [[Prefix Expression]] (unary plus/minus) <br/> [[Prefix Expression]] (logical/bitwise NOT) <br/> [[Prefix Expression]] (alloc) <br/> [[Prefix Expression]] (dereference) <br/> [[Prefix Expression]] (address-of/mutable address-of) <br/> [[Function Expression]] | right-to-left
 `as` | [[Cast Expression]] | left-to-right
 `*` `/` `%` | [[Infix Expression]] (multiplication/division/remainder) | left-to-right
 `+` `-` | [[Infix Expression]] (addition/subtraction) | left-to-right
 `<<` `>>` | [[Infix Expression]] (bitwise left/right shift) | left-to-right
  `&` | [[Infix Expression]] (bitwise AND) | left-to-right
  `^` | [[Infix Expression]] (bitwise XOR) | left-to-right
- `|` | [[Infix Expression]] (bitwise  OR) | left-to-right
+ `\|` | [[Infix Expression]] (bitwise  OR) | left-to-right
 `==` `!=` <br/> `<` `<=` `>` `>=` | [[Infix Expression]] (equal/not equal) <br/> [[Infix Expression]] (less/less equal/greater/greater equal) | left-to-right
 `&&` | [[Infix Expression]] (logical AND) | left-to-right
-`||` | [[Infix Expression]] (logical  OR) | left-to-right
-`=` <br/> `*=` `/=``%=`  <br/> `+=` `-=` <br/> `<<=` `>>=`  <br/> `&=` `^=``|=` | [[Infix Expression]] (assignment) <br/> [[Infix Expression]] (assign by sum/difference) <br/> [[Infix Expression]] (assign by product/quotient/remainder) <br/> [[Infix Expression]] (assign by bitwise left/right shift) <br/> [[Infix Expression]] (assign by bitwise AND/XOR/OR) | left-to-right
+`\|\|` | [[Infix Expression]] (logical  OR) | left-to-right
+`=` <br/> `*=` `/=` `%=`  <br/> `+=` `-=` <br/> `<<=` `>>=`  <br/> `&=` `^=` `\|=` | [[Infix Expression]] (assignment) <br/> [[Infix Expression]] (assign by sum/difference) <br/> [[Infix Expression]] (assign by product/quotient/remainder) <br/> [[Infix Expression]] (assign by bitwise left/right shift) <br/> [[Infix Expression]] (assign by bitwise AND/XOR/OR) | left-to-right
 
 ## Comparison with C
 
