@@ -52,9 +52,4 @@
 
 **[Runtime](https://github.com/AnyDSL/runtime)**
 
-* [[Overview]]
-* [[Platforms]]
-* [[Memory Management]]
-* [[Code Generation and Execution]]
-* [[Device Intrinsics]]
-* [[Example]]
+* [[Device Code Generation and Execution]]
