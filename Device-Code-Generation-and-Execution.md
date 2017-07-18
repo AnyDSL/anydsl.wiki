@@ -14,13 +14,14 @@ When building the runtime, it looks for the following platforms and builds the p
 
 Each platform will have devices associated at runtime. Devices are enumerated starting with 0.
 For example, properly configured system with a NVIDIA GPU A will result in the following configuration:
-Platform 0: Host
-Platform 1: CUDA
+
+- Platform 0: Host
+- Platform 1: CUDA
   - Device 0: GPU A
-Platform 2: OpenCL
+- Platform 2: OpenCL
   - Device 0: GPU A
-Platform 3: HSA
- - dummy platform, no device
+- Platform 3: HSA
+  - dummy platform, no device
 
 Calling runtime functions for a platform or device that is not present terminates the program.
 
@@ -77,11 +78,37 @@ let grid   = (1024, 1024, 1);
 let block  = (32, 1, 1);
 let device = 0;
 with cuda(device, grid, block) {
- ...
+ let idx = cuda_threadIdx_x();
+ out(idx) = in(idx);
+}
+```
+
+The ```Accelerator``` struct is provided to abstract over different compute devices: 
+```Rust
+struct Accelerator {
+  exec  : fn((i32, i32, i32), (i32, i32, i32), fn() -> ()) -> (),
+  alloc : fn(i32) -> Buffer,
+  tidx  : fn() -> i32,
+  bidx  : fn() -> i32,
+  gidx  : fn() -> i32,
+  ...
+}
+```
+
+Using one of the pre-defined accelerators allows to use the same code for different devices:
+```Rust
+let device = 0;
+let acc    = cuda_accelerator(device);
+let grid   = (1024, 1024, 1);
+let block  = (32, 1, 1);
+
+with acc.exec(grid, block) {
+ let idx = acc.tidx();
  out(idx) = in(idx);
 }
 ```
 
 # Device Intrinsics
+
 
 # Example
