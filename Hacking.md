@@ -81,4 +81,5 @@ Now you can bump the online doxygen help with:
 ./scripts/update_doxygen.sh (thorin | impala) [commit_sha1]
 ```
 If you don't specify a commit hash, ```master``` will be used.
+This will create a local doxygen folder for thorin & impala.
 
