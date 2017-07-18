@@ -169,3 +169,5 @@ with acc.exec(grid, block) {
 ```
 
 # Example
+
+A simple example that shows how to generate code for different GPUs can be found in [Stincilla](https://github.com/AnyDSL/stincilla/blob/master/test/alloc_gpu.impala).
