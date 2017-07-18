@@ -78,7 +78,7 @@ Setup web pages with:
 ```
 Now you can bump the online doxygen help with:
 ```bash
-./scripts/update.sh (thorin | impala) [commit_sha1]
+./scripts/update_doxygen.sh (thorin | impala) [commit_sha1]
 ```
 If you don't specify a commit hash, ```master``` will be used.
 
