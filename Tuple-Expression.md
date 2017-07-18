@@ -14,6 +14,9 @@
 ```
 tuple_expr ::= '(' (expr',')* ')'
 ```
+The last comma is optional.
+However, in order to specify a 1-tuple, you have to use ```(e,)```.
+That being said, 1-tuples will be removed in a future version of Impala.
 
 # Typing
 

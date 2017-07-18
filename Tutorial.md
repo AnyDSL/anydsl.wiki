@@ -108,6 +108,11 @@ llc -filetype=obj hello.ll
 gcc hello.c hello.o -o hello
 ```
 
+## Runtime
+
+A minimal runtime that provides functionality for allocating memory on different devices (CPU / GPU) is provided by the [runtime](https://github.com/AnyDSL/runtime). The runtime provides also functionality for [device code generation and execution](AnyDSL/anydsl/wiki/Device-Code-Generation-and-Execution).
+
+
 # Language Syntax
 
 ## Variables
@@ -128,29 +133,31 @@ fn main() -> () {
 ```
 
 Built-in variables types are:
-       
-    Name    |                Type                      |   Size
-  ----------|------------------------------------------|----------
-     i8     | Signed integer                           | 1 bytes
-     i16    | Signed integer                           | 2 bytes
-     i32    | Signed integer                           | 4 bytes
-     i64    | Signed integer                           | 8 bytes
-     u8     | Unsigned integer                         | 1 bytes
-     u16    | Unsigned integer                         | 2 bytes
-     u32    | Unsigned integer                         | 4 bytes
-     u64    | Unsigned integer                         | 8 bytes
-     f16    | Floating point number (half precision)   | 2 bytes
-     f32    | Floating point number (single precision) | 4 bytes
-     f64    | Floating point number (double precision) | 8 bytes
-     int    | Signed integer (alias for i32)           | 4 bytes
-     uint   | Unsigned integer (alias for u32)         | 4 bytes
-     half   | Floating point number (alias for f16)    | 2 bytes
-     float  | Floating point number (alias for f32)    | 4 bytes
-     double | Floating point number (alias for f64)    | 8 bytes
-     bool   | Boolean value                            | 1 bit
-     ()     | Unit type (void)                         | 0 byte
 
-Constant literals use a suffix to distinguish their types: 3u is of type uint, whereas 5i8 is of type i8. Definite arrays have type [<element type> * size], and indefinite arrays have type [<element type>].
+
+
+ |  Name     |                Type                      |   Size   |
+ |-----------|------------------------------------------|----------|
+ |    i8     | Signed integer                           | 1 bytes  |
+ |    i16    | Signed integer                           | 2 bytes  |
+ |    i32    | Signed integer                           | 4 bytes  |
+ |    i64    | Signed integer                           | 8 bytes  |
+ |    u8     | Unsigned integer                         | 1 bytes  |
+ |    u16    | Unsigned integer                         | 2 bytes  |
+ |    u32    | Unsigned integer                         | 4 bytes  |
+ |    u64    | Unsigned integer                         | 8 bytes  |
+ |    f16    | Floating point number (half precision)   | 2 bytes  |
+ |    f32    | Floating point number (single precision) | 4 bytes  |
+ |    f64    | Floating point number (double precision) | 8 bytes  |
+ |    int    | Signed integer (alias for i32)           | 4 bytes  |
+ |    uint   | Unsigned integer (alias for u32)         | 4 bytes  |
+ |    half   | Floating point number (alias for f16)    | 2 bytes  |
+ |    float  | Floating point number (alias for f32)    | 4 bytes  |
+ |    double | Floating point number (alias for f64)    | 8 bytes  |
+ |    bool   | Boolean value                            | 1 bit    |
+ |    ()     | Unit type (void)                         | 0 byte   |
+
+Constant literals use a suffix to distinguish their types: `3u` is of type **uint**, whereas `5i8` is of type **i8**. Definite arrays have type **[type * size]**, and indefinite arrays have type **[type]**.
 
 ```rust
 fn some_arrays() -> () {
@@ -231,7 +238,7 @@ fn apply_function(f: fn(int) -> int, i: int) -> int {
 >     return(i / j)
 > }
 > ```
-> That is ```safe_division``` is a function that never returns and takes a function called _return_ with one integer parameter as last argument.
+> That is, ```safe_division``` is a function that never returns and takes a function called `return` with one integer parameter as last argument.
 
 ## Structures
 
@@ -260,7 +267,7 @@ fn x_axis_vector() -> Vector {
 }
 ```
 
-The dot ```.``` operator is used to access to one member of a structure:
+The dot operator (**.**) is used to access to one member of a structure:
 
 ```rust
 fn add_vectors(a: Vector, b: Vector) -> Vector {
@@ -274,7 +281,7 @@ fn add_vectors(a: Vector, b: Vector) -> Vector {
 
 ## Pointers
 
-Impala also features pointers that can be used to interface Impala code with C/C++ or to dynamically allocate memory. In this context, the **&** operator is used in two different places: in a type declaration, where it defines a pointer type, and in an address-taking expression, where it takes the address of some variable. The __*__ operator plays the same role as in C: it dereferences the pointer.
+Impala also features pointers that can be used to interface Impala code with C/C++ or to dynamically allocate memory. In this context, the **&** operator is used in two different places: in a type declaration, where it defines a pointer type, and in an address-taking expression, where it takes the address of some variable. The star operator (__*__) plays the same role as in C: it dereferences the pointer.
 
 ```rust
 fn main() -> () {
@@ -289,7 +296,7 @@ fn main() -> () {
 }
 ```
 
-Memory allocation is controlled by the **~** operator, which allocates one element of the given type and initializes it with the given value:
+Memory allocation is controlled by the tilde operator (**~**), which allocates one element of the given type and initializes it with the given value:
 
 ```rust
 fn alloc_test() -> () {
@@ -301,6 +308,8 @@ fn alloc_test() -> () {
     y.x = 1.0f;
 }
 ```
+
+Memory allocated in that manner is only accessible through the host (i.e. not valid on a GPU). Using this feature requires to link against the [runtime](https://github.com/AnyDSL/runtime).
 
 ## Control Structures
 
@@ -365,6 +374,19 @@ fn int_to_float(i: int) -> float {
 ```
 
 Converting from floating point to integer truncates the value. Conversions can also happen from definite to indefinite array types.
+
+The `bitcast` intrinsic allows to cast binary data of one type into another. Here is an example:
+
+```rust
+extern "thorin" {
+    fn bitcast[D, S](S) -> D;
+}
+
+// Reinterprets the integer data as floating point
+fn int_as_float(i: int) -> float {
+    bitcast[float](i);
+}
+```
 
 ## Inline Assembly
 

@@ -15,9 +15,9 @@
 block_expr ::=  '{' statement* [ expr ] '}'
              | '@{' statement* [ expr ] '}'
 ```
-A block expression consists of a zero or more statements enclosed with a pair of braces.
+A block expression consists of zero or more statements enclosed with a pair of braces.
 Optionally, a block expression may end with an [[Expression|Expressions]].
-Additionally, a block expression may start with ```@``` or ```$```.
+Additionally, a block expression may start with ```@```.
 
 # Typing
 
