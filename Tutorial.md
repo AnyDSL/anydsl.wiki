@@ -4,6 +4,7 @@
 
 - [Impala User Guide](#impala-user-guide)
 - [Basics](#basics)
+  - [Runtime](#runtime)
 - [Language Syntax](#language-syntax)
   - [Variables](#variables)
   - [Functions](#functions)
