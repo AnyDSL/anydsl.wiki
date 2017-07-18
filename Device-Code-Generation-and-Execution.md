@@ -135,4 +135,37 @@ with acc.exec(grid, block) {
 }
 ```
 
+# Address Spaces
+
+Each GPU memory type has an address space associated, which needs to be annotated.
+In Impala, the following address spaces are supported:
+- default -> host memory
+- 1 -> global memory
+- 3 -> shared memory
+
+Correct code will only be emitted in case the address space is valid.
+Read-only arrays in global GPU memory are of type ```&[1][T]``` and write-able arrays ```&mut[1][T]```. 
+```Rust
+let arr = alloc_cuda(dev, size);
+let out = alloc_cuda(dev, size);
+...
+with acc.exec(grid, block) {
+  let idx = acc.tidx();
+  let arr_ptr = bitcast[   &[1][f32]](arr.data);
+  let out_ptr = bitcast[&mut[1][f32]](out.data);
+  out_ptr(idx) = arr_ptr(idx);
+}
+```
+The address space annotation is manual at the moment, but will be automated with the new upcoming type system.
+
+Memory of compile-time known size in shared (CUDA), local (OpenCL), or group (HSA) memory can be requested using ```reserve_shared```.
+```Rust
+...
+with acc.exec(grid, block) {
+  ...
+  let shared = reserve_shared[f32](32);
+  shared(acc.tidx()) = arr_ptr(idx);
+}
+```
+
 # Example
