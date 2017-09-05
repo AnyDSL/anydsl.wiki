@@ -85,6 +85,7 @@ let grid   = (1024, 1024, 1);
 let block  = (32, 1, 1);
 let device = 0;
 cuda(device, grid, block, || { ... out(idx) = in(idx); };
+synchronize_cuda(device);
 ```
 
 Using the ```with``` syntax results in a more pleasing syntax:
@@ -96,12 +97,14 @@ with cuda(device, grid, block) {
  let idx = cuda_threadIdx_x();
  out(idx) = in(idx);
 }
+synchronize_cuda(device);
 ```
 
 The ```Accelerator``` struct is provided to abstract over different compute devices: 
 ```Rust
 struct Accelerator {
   exec  : fn((i32, i32, i32), (i32, i32, i32), fn() -> ()) -> (),
+  sync  : fn() -> (),
   alloc : fn(i32) -> Buffer,
   tidx  : fn() -> i32,
   bidx  : fn() -> i32,
@@ -121,6 +124,7 @@ with acc.exec(grid, block) {
  let idx = acc.tidx();
  out(idx) = in(idx);
 }
+acc.sync();
 ```
 
 # Device Intrinsics
@@ -146,6 +150,7 @@ with acc.exec(grid, block) {
  let idx = acc.tidx();
  out(idx) = math.sinf(in(idx));
 }
+...
 ```
 
 # Address Spaces
@@ -168,6 +173,7 @@ with acc.exec(grid, block) {
   let out_ptr = bitcast[&mut[1][f32]](out.data);
   out_ptr(idx) = arr_ptr(idx);
 }
+...
 ```
 The address space annotation is manual at the moment, but will be automated with the new upcoming type system.
 
@@ -179,6 +185,7 @@ with acc.exec(grid, block) {
   let shared = reserve_shared[f32](32);
   shared(acc.tidx()) = arr_ptr(idx);
 }
+...
 ```
 
 # Example
