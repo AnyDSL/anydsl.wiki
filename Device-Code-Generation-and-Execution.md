@@ -7,6 +7,7 @@
 - [Code Generation and Execution](#code-generation-and-execution)
 - [Device Intrinsics](#device-intrinsics)
 - [Address Spaces](#address-spaces)
+- [Profiling](#profiling)
 - [Example](#example)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
@@ -186,6 +187,12 @@ with acc.exec(grid, block) {
   shared(acc.tidx()) = arr_ptr(idx);
 }
 ...
+```
+
+# Profiling
+Profiling of kernels is disabled by default. To enable profiling, set the ```ANYDSL_PROFILE``` environment variable to ```FULL```:
+```bash
+ANYDSL_PROFILE=FULL ./binary
 ```
 
 # Example
